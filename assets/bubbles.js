@@ -189,6 +189,7 @@ function createDiv(height, width) {
   div.style.width=width;
   div.style.overflow="hidden";
   div.style.backgroundColor="transparent";
+  div.style.pointerEvents="none";
   return (div);
 }
 // ]]>
