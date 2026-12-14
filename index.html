@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIOLET</title>
+<meta name="description" content="VIOLET · TASTE ARCHIVE">
+<meta property="og:title" content="VIOLET">
+<meta property="og:description" content="TASTE ARCHIVE">
+<meta property="og:image" content="assets/app-icon.png">
+<meta name="theme-color" content="#15163d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
+<link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<iframe class="bgfx" src="bg.html" title="" aria-hidden="true" tabindex="-1"></iframe>
+<!-- ═══════════════════════════════════════════════
+     DUSK FREQUENCY — VIOLET 홈
+     · 기기 화면 사진: 각 기기 안 <img src=""> 에 사진 주소 (비우면 기본 화면)
+     · 채널 내용: 아래 <section class="dn-ch"> 안 글을 고치면 돼요
+     · 방명록 · 배너 설정은 config.js 에서
+     · 오른쪽 아래 하트 키링은 숨은 채널이에요
+═══════════════════════════════════════════════ -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+<style>
+
+.dn,.dn *{box-sizing:border-box}
+:where(.dn) button{font:inherit;color:inherit}
+.dn{--line:#2d3080;--hi:#dcd7ff;--scr:#16173d;--txt:#e7e2ff;--pink:#ffb6dd;--neon:#ff7cc4;
+  position:relative;overflow:hidden;padding:10px 0 16px;outline:none;-webkit-tap-highlight-color:transparent;
+  font-family:'Pretendard',system-ui,sans-serif;color:var(--txt);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 100%,rgba(242,170,214,.22),transparent 70%),
+    radial-gradient(ellipse 55% 45% at 50% 42%,rgba(120,110,230,.22),transparent 70%),
+    linear-gradient(180deg,#131438 0%,#1a1b4a 50%,#272259 100%)}
+.dn::after{content:"";position:absolute;inset:0;z-index:300;pointer-events:none;background-image:var(--grain);background-size:180px;opacity:.055;mix-blend-mode:overlay}
+.dn-frame{position:absolute;inset:12px;z-index:150;pointer-events:none;border:1.5px solid rgba(220,214,255,.55);border-radius:16px}
+.dn-sky{position:absolute;inset:0;pointer-events:none}
+.dn-sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e8e4ff;opacity:.7;transition:opacity 1.4s}
+.dn-sky i.dim{opacity:.15}
+.dn-defs{position:absolute;width:0;height:0}
+
+/* ── 무대 ── */
+.dn-wrap{position:relative;margin:0 auto}
+.dn-stage{position:absolute;left:0;top:0;width:760px;height:910px;transform-origin:0 0}
+.dn-title{position:absolute;left:200px;top:22px;z-index:45;display:flex;align-items:baseline;gap:12px;pointer-events:none}
+.dn-title:hover b,.dn-title:focus-visible b{text-shadow:0 0 6px #fff,0 0 16px rgba(255,124,196,.95)}
+.dn-title:focus-visible{outline:2px dashed #dcd7ff;outline-offset:6px;border-radius:6px}
+.dn-title b{font:700 24px/1 'Galmuri11',sans-serif;color:#f1ecff;text-shadow:0 0 12px rgba(255,124,196,.7)}
+.dn-title span{font:12px/1 'Galmuri11',sans-serif;color:#a7a2e6}
+
+/* ── 기기 공통 ── */
+.dv{position:absolute;display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;
+  opacity:0;transform:translateY(10px);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.dv.is-on{opacity:1;transform:rotate(var(--tilt,0deg))}
+.dv.is-on:hover,.dv:focus-visible{transform:translateY(-4px) rotate(var(--tilt,0deg));z-index:40}
+.dv:focus-visible{outline:2px dashed var(--hi);outline-offset:5px;border-radius:14px}
+.dv > span{display:block}
+.dv-body{position:absolute;inset:0;border:2px solid transparent;border-radius:var(--rad,18px);
+  background:radial-gradient(ellipse 65% 45% at 20% 10%,rgba(255,255,255,.3),transparent 62%),repeating-linear-gradient(118deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px),linear-gradient(172deg,var(--b1),var(--b2));
+  box-shadow:inset 0 0 0 2px rgba(220,215,255,.24),inset 0 4px 0 rgba(236,232,255,.34),inset -6px -8px 14px rgba(16,16,64,.26)}
+.dv-side{position:absolute;inset:0;transform:translate(5px,7px);background:linear-gradient(172deg,var(--b3),var(--b4));box-shadow:0 12px 24px rgba(6,6,30,.5),0 0 30px rgba(150,140,255,.14)}
+.dv-side::before{content:"";position:absolute;inset:-2px;border:2.4px solid var(--line);border-radius:inherit;filter:url(#dnL1)}
+.dv-gl{position:absolute !important;left:7%;top:4px;width:40%;height:14px;border-top:2.5px solid rgba(255,255,255,.7);border-radius:50% 50% 0 0 / 100% 100% 0 0;
+  transform:rotate(-2.5deg);pointer-events:none;z-index:6;filter:url(#dnL2)}
+.dv-gl::after{content:"";position:absolute;right:-16px;top:-1px;width:7px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.6)}
+.dv-sc{position:absolute !important;height:1.5px;border-radius:2px;background:rgba(255,255,255,.28);pointer-events:none;z-index:6}
+.dv-body::before,.dv-body::after{content:"";position:absolute;border-radius:inherit;pointer-events:none;z-index:7}
+.dv-body::before{inset:-2px;border:2.4px solid var(--line);filter:url(#dnL1)}
+.dv-body::after{inset:-3px;border:1.3px solid rgba(45,48,128,.45);transform:translate(2px,1.6px) rotate(var(--sk,.3deg));filter:url(#dnL2)}
+.c-a{--kc:#c4c8fa;--b1:#a3a8f4;--b2:#7d83dc;--b3:#5b61c0;--b4:#3e449a}
+.c-b{--kc:#e4e0ff;--b1:#cbc5ff;--b2:#9f99ee;--b3:#7a74d2;--b4:#5853ad}
+.c-c{--kc:#9298e6;--kt:#1e2160;--b1:#6870d4;--b2:#4249a6;--b3:#323890;--b4:#21256a}
+.c-d{--kc:#5f66bf;--kt:#e9e6ff;--b1:#3b418f;--b2:#262b6c;--b3:#1c2058;--b4:#12143c}
+
+.dv-scr{position:relative;display:block;overflow:hidden;border:2px solid var(--line);border-radius:var(--srad,8px);background:radial-gradient(circle,rgba(220,215,255,.2) .7px,transparent 1.1px) 0 0/10px 10px,linear-gradient(#1c1d4c,#121335);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.55),inset 0 0 16px rgba(140,130,255,.3),0 0 0 3.5px rgba(14,16,52,.3),0 0 0 5px rgba(236,232,255,.22);transition:box-shadow .25s}
+.dv.is-on:hover .dv-scr,.dv:focus-visible .dv-scr{box-shadow:inset 0 0 16px rgba(255,150,215,.45),0 0 0 2px rgba(255,200,235,.35),0 0 22px 4px rgba(255,124,196,.35)}
+.dv-scr::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.13),transparent 34%),linear-gradient(150deg,transparent 56%,rgba(255,255,255,.06) 59%,transparent 65%)}
+.dv-scr > img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.dv-scr > img[src=""],.dv-scr > img:not([src]){display:none}
+.dv-scr > img:not([src=""]) + .dv-tone{display:block}
+.dv-tone{display:none;position:absolute;inset:0;z-index:3;background:linear-gradient(#7d73ee,#ff9ad2);mix-blend-mode:soft-light;opacity:.6;pointer-events:none}
+
+/* 작은 화면 속 UI */
+.ui{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:6px 8px;font:11px/1.3 'Galmuri11',sans-serif;color:var(--txt)}
+.ui-bar{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#b4aff0}
+.ui-sig{display:inline-flex;align-items:flex-end;gap:1px;height:8px}
+.ui-sig i{display:block;width:2px;background:#b4aff0}
+.ui-sig i:nth-child(1){height:3px}.ui-sig i:nth-child(2){height:5px}.ui-sig i:nth-child(3){height:8px}
+.ui-bat{display:inline-block;width:13px;height:7px;border:1px solid #b4aff0;border-radius:1px;background:linear-gradient(90deg,#b4aff0 65%,transparent 65%)}
+.ui-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+.ui-t{font-size:var(--t,12px);font-weight:700;color:#fff;text-shadow:0 0 6px rgba(255,124,196,.65)}
+.ui-s{font-size:9px;color:#a7a2e6}
+.ui-soft{display:flex;justify-content:space-between;font-size:9px;color:#a7a2e6}
+.ui svg{display:block;overflow:visible}
+
+/* 부품 */
+.keys i.ast{font:400 12px/1 'Pretendard',sans-serif;padding-top:3px}
+.keys{display:grid !important;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px 5px;flex:1;min-height:0;padding:6px;
+  border-radius:14px 14px 18px 18px;background:rgba(18,20,66,.2);box-shadow:inset 0 2px 4px rgba(8,8,40,.3),0 1px 0 rgba(255,255,255,.18)}
+.keys i{display:flex;align-items:center;justify-content:center;font:700 8.5px/1 'Galmuri11',sans-serif;font-style:normal;color:var(--kt,#2d3080);border-radius:9px 9px 11px 11px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--kc,#c8c2fb) 62%,#fff) 0%,var(--kc,#c8c2fb) 48%,color-mix(in srgb,var(--kc,#c8c2fb) 86%,#1c1f5a) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1.5px 2.5px rgba(8,8,40,.4)}
+.ring{display:block;flex:none;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 50% 9%,rgba(45,48,128,.55) 0 1.6px,transparent 2px),radial-gradient(circle at 50% 91%,rgba(45,48,128,.55) 0 1.6px,transparent 2px),
+    radial-gradient(circle at 9% 50%,rgba(45,48,128,.55) 0 1.6px,transparent 2px),radial-gradient(circle at 91% 50%,rgba(45,48,128,.55) 0 1.6px,transparent 2px),
+    linear-gradient(180deg,color-mix(in srgb,var(--kc,#d6d1ff) 60%,#fff),var(--kc,#d6d1ff) 55%,color-mix(in srgb,var(--kc,#d6d1ff) 84%,#1c1f5a));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1.5px 3px rgba(8,8,40,.4)}
+.ring::after{content:"";position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff 0 16%,var(--rc,color-mix(in srgb,var(--kc,#d6d1ff) 80%,#fff)) 52%,color-mix(in srgb,var(--rc,var(--kc,#d6d1ff)) 80%,#2d3080));box-shadow:0 1px 2px rgba(8,8,40,.45)}
+.btn{display:block;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.75) 0 12%,var(--kc,#d6d1ff) 48%,color-mix(in srgb,var(--kc,#d6d1ff) 80%,#1c1f5a));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1.5px 3px rgba(8,8,40,.4)}
+.slit{display:block;flex:none;height:5px;border-radius:5px;background:var(--line);margin:0 auto}
+.grill{display:block;background:radial-gradient(circle at 42% 42%,rgba(255,255,255,.35) 0 .6px,transparent 1px),radial-gradient(circle,var(--line) 1.6px,transparent 2px);background-size:7px 7px;background-repeat:space;background-position:center}
+.pill{display:block;flex:none;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--kc,#d6d1ff) 60%,#fff),var(--kc,#d6d1ff) 55%,color-mix(in srgb,var(--kc,#d6d1ff) 84%,#1c1f5a));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1.5px 2.5px rgba(8,8,40,.4)}
+
+.dv-lab{display:none !important}
+.dv-float{position:absolute;z-index:120;transform:translate(-50%,-100%);pointer-events:none;opacity:0;white-space:nowrap}
+.dv-float.on{opacity:1}
+.dv-float b{display:inline-block;padding:6px 12px 5px;border-radius:8px;background:#1d1e52;color:#ffd6ec;font:700 12px/1 'Galmuri11',sans-serif;border:1.5px solid #8d92ea}
+.dv-lab b{display:inline-block;padding:6px 12px 5px;border-radius:8px;background:#1d1e52;color:#ffd6ec;font:700 12px/1 'Galmuri11',sans-serif;border:1.5px solid #8d92ea}
+.dv.is-on:hover .dv-lab,.dv:focus-visible .dv-lab{opacity:1}
+@media (hover:none){.dv-lab{display:none !important}}
+
+/* ── 디테일 부품 ── */
+.dt{position:absolute;pointer-events:none;z-index:8}
+.dt.bk{z-index:-1}
+.dt-scw{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line);background:linear-gradient(135deg,#ecebff,#8d92ea)}
+.dt-scw::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:1.2px;margin-top:-.6px;background:var(--line);transform:rotate(35deg)}
+.dt-grip{border:1.6px solid rgba(45,48,128,.32);border-top-color:transparent;border-bottom-color:transparent}
+.dt-txt{font:700 6.5px/1 'Galmuri11',sans-serif;letter-spacing:.08em;color:rgba(45,48,128,.65);text-shadow:0 1px 0 rgba(255,255,255,.4);white-space:nowrap}
+.dt-hole{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:#14153a;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.dt-strap{overflow:visible}
+.dt-strap svg{display:block;width:100%;height:auto;overflow:visible}
+.dt-eng{font:700 7.5px/1 'Galmuri11',sans-serif;letter-spacing:.18em;color:rgba(45,48,128,.6);white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.dt-eng.lt{color:rgba(220,215,255,.55);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.dt-sh{height:10px;border:2px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:linear-gradient(#d6d1ff,#a3a8f4)}
+.dt-led{width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 6px var(--neon);border:1px solid var(--line)}
+.dt-led.bl{background:#9fe6ff;box-shadow:0 0 6px #9fe6ff}
+.dt-dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--line);background:radial-gradient(circle at 35% 30%,#8f95e4,#1c1d4c 70%)}
+.dt-pill{border:1.5px solid var(--line);border-radius:6px;background:var(--kc,#1c1d4c)}
+.dt-stk svg,.dt-charm svg{display:block;width:100%;height:auto;overflow:visible}
+.dt-stk{filter:drop-shadow(0 1.5px 0 rgba(14,14,50,.45))}
+.dt-dial{height:10px;border:2px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,#cbc5ff 0 3px,#8f95e4 3px 5px)}
+.dt-pen{width:8px;border:1.5px solid var(--line);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#e9e6ff,#a3a8f4)}
+.dt-seam{height:0;border-top:1.5px dashed rgba(45,48,128,.45)}
+
+/* 하트 키링 */
+.kr-sw{transform-origin:74px 73px;transform:rotate(-6deg);transition:transform 1s cubic-bezier(.3,1.7,.45,1)}
+.dv:hover .kr-sw,.dv:focus-visible .kr-sw{transform:rotate(6deg)}
+.kr-tw{transform-box:fill-box;transform-origin:center;transition:transform .6s ease}
+.dv:hover .kr-tw{transform:rotate(45deg) scale(1.15)}
+
+/* ── 기기별 ── */
+/* PMP · 처음 화면 */
+.dv-pmp .dv-body{display:grid;grid-template-columns:86px 1fr 86px;gap:14px;align-items:center;padding:16px 14px;--rad:40px}
+.dv-pmp .dv-scr{height:100%}
+.pmp-l{display:flex !important;flex-direction:column;align-items:center;gap:12px}
+
+.pmp-l .grill{width:40px;height:22px}
+.pmp-r{display:flex !important;flex-direction:column;align-items:center;gap:14px}
+.abxy{position:relative;display:block;width:64px;height:64px}
+.abxy i{position:absolute;width:22px;height:22px}
+.abxy i:nth-child(1){left:21px;top:0}.abxy i:nth-child(2){left:0;top:21px}.abxy i:nth-child(3){right:0;top:21px}.abxy i:nth-child(4){left:21px;bottom:0}
+.dpad{position:relative;display:block;width:58px;height:58px}
+.dpad svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1.5px 2px rgba(8,8,40,.45))}
+
+.pmp-r .pill{width:40px;height:10px}
+.win{display:block;width:72%;max-width:260px;border:1.5px solid #b4aff0;border-radius:6px;background:#22245a;box-shadow:3px 3px 0 rgba(8,8,32,.5)}
+.win-h{display:flex;justify-content:space-between;align-items:center;padding:4px 7px;border-bottom:1.5px solid #b4aff0;font-size:9px;color:#d6d1ff}
+.win-h i{font-style:normal;display:inline-block;width:12px;height:12px;border:1.5px solid #b4aff0;border-radius:3px;line-height:9px;text-align:center;font-size:8px}
+.win-b{display:flex;align-items:center;gap:10px;padding:10px 10px 12px}
+.win-ok{display:inline-block;margin-top:6px;padding:3px 10px;border:1.5px solid #ffb6dd;border-radius:4px;font-size:9px;color:#ffd6ec}
+/* MP3 · 플레이리스트 */
+.dv-mp3 .dv-body{display:flex;flex-direction:column;align-items:center;gap:10px;padding:13px 13px 14px;--rad:22px}
+.dv-mp3 .dv-scr{width:100%;flex:0 0 42%}
+.wheel{position:relative;display:block;flex:none;width:88px;height:88px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#f6f4ff,#d6d0fb 58%,#b5aeee);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(40,40,110,.2),0 1.5px 3px rgba(8,8,40,.35)}
+.wheel::before{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;
+  background:radial-gradient(circle at 40% 32%,#fff 0 10%,#b9bdf7 52%,#8f95e2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2.5px rgba(8,8,40,.35)}
+.wheel b{position:absolute;display:flex;align-items:center;justify-content:center;width:24px;height:14px;font:700 7px/1 'Galmuri11',sans-serif;letter-spacing:.06em;color:#6a6ec2}
+.wheel b svg{display:block;width:12px;height:8px;fill:#6a6ec2}
+.wheel .w1{left:50%;top:6px;margin-left:-12px}.wheel .w2{left:50%;bottom:6px;margin-left:-12px}
+.wheel .w3{left:3px;top:50%;margin-top:-7px}.wheel .w4{right:3px;top:50%;margin-top:-7px}
+.prog{display:block;height:4px;margin-top:5px;border-radius:2px;background:rgba(180,175,240,.25);overflow:hidden}
+.prog::after{content:"";display:block;width:var(--p,40%);height:100%;background:var(--pink)}
+.alb{display:flex;align-items:center;gap:7px;margin-top:6px;text-align:left}
+.alb i{display:block;flex:none;width:26px;height:26px;border:1.5px solid #b4aff0;border-radius:4px;background:radial-gradient(circle,#ffb6dd 0 20%,#3b3f96 22%)}
+/* 안테나폰 · 페어 */
+.dv-ant .dv-body{display:flex;flex-direction:column;gap:8px;padding:22px 13px 13px;--rad:26px 26px 32px 32px}
+.dv-ant .dv-scr{flex:0 0 32%;--srad:10px 10px 22px 22px}
+.ant-nub{position:absolute;right:18px;top:5px;width:22px;height:9px;border:2px solid var(--line);border-radius:5px;background:#2f357e;z-index:2}
+.ant-row,.bar-nav,.slide-nav{padding:4px 7px !important;border-radius:14px;background:rgba(18,20,66,.2);box-shadow:inset 0 2px 4px rgba(8,8,40,.28),0 1px 0 rgba(255,255,255,.16)}
+.ant-row{display:flex !important;justify-content:space-between;align-items:center}
+.ant-row .pill{width:28px;height:12px}
+.ant-row .ring{width:28px;height:28px}
+/* 디카 뒷면 · 갤러리 */
+.dv-cam .dv-body{display:flex;gap:14px;padding:16px;--rad:20px}
+.dv-cam .dv-scr{flex:1;--srad:6px}
+.cam-r{display:flex !important;flex-direction:column;align-items:center;justify-content:space-between;width:70px;padding:2px 0}
+.cam-r .ring{width:54px;height:54px}
+.cam-r .pill{width:44px;height:12px}
+.cam-r small{font:700 9px/1 'Galmuri11',sans-serif;color:var(--line)}
+.cam-shut{position:absolute;right:28px;top:-11px;width:40px;height:12px;border:2px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:#cbc5ff}
+.cam-rec{position:absolute;left:8px;top:6px;font-size:9px;color:#ffd6ec;z-index:1}
+.cam-rec::before{content:"●";color:var(--neon);margin-right:3px}
+.cam-cnt{position:absolute;right:8px;bottom:6px;font-size:9px;color:#b4aff0;z-index:1}
+.cam-cross{position:absolute;left:50%;top:50%;width:44px;height:30px;margin:-22px 0 0 -22px;border:1.5px solid rgba(220,215,255,.55);border-radius:4px;z-index:1}
+/* 삐삐 · 배너 */
+.dv-pgr .dv-body{display:flex;align-items:center;gap:12px;padding:16px 14px;--rad:18px}
+.dv-pgr .dv-scr{flex:1;height:100%;--srad:5px;background:#1b2752}
+.pgr-b{display:flex !important;flex-direction:column;gap:8px}
+.pgr-b .pill{width:28px;height:14px;border-radius:7px}
+/* CD 플레이어 · 끝인사 */
+.dv-cd .dv-body{display:flex;align-items:center;gap:10px;padding:10px 11px;--rad:24px}
+.cd-lid{position:relative;display:block;flex:none;width:78px;height:78px;border-radius:50%;border:2px solid var(--line);background:radial-gradient(circle,#c8c2fb 0 30%,#a3a8f4 31%)}
+.cd-disc{position:absolute;inset:8px;border-radius:50%;border:1.5px solid var(--line);transition:transform 1.6s linear;
+  background:radial-gradient(circle,#16173d 0 12%,#cbc5ff 13% 22%,transparent 23%),conic-gradient(#bdb6ff,#ffd0ea,#c1f0ff,#bdb6ff,#ffd0ea,#c1f0ff,#bdb6ff)}
+.dv.is-on:hover .cd-disc{transform:rotate(360deg)}
+.dv-cd .dv-scr{flex:1;height:46px;--srad:5px}
+/* PDA · 연표 */
+.dv-pda .dv-body{display:flex;flex-direction:column;gap:10px;padding:14px;--rad:18px 18px 28px 28px}
+.dv-pda .dv-scr{flex:1;--srad:5px}
+.pda-row{display:flex !important;justify-content:space-between;align-items:center;padding:0 4px}
+.pda-row .btn{width:24px;height:24px}
+.pda-row .ring{width:40px;height:40px}
+.cal{display:grid !important;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+.cal i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:3px;background:rgba(180,175,240,.13);font-style:normal;font-size:8px;line-height:1;color:#a7a2e6}
+.cal i.on{background:var(--pink);color:#2d3080}
+/* 플립폰 · 방명록 */
+.dv-flip .dv-body{display:flex;flex-direction:column;padding:10px 11px 11px;--rad:24px}
+.flip-top{display:flex !important;flex-direction:column;gap:6px;flex:0 0 47%;padding-bottom:8px}
+.flip-top .slit{width:26%}
+.flip-top .dv-scr{flex:1}
+.flip-hinge{display:block;flex:none;height:14px;margin:0 -11px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:linear-gradient(#cbc5ff,#8c86e0 60%,#b5affa)}
+.flip-bot{display:flex !important;flex-direction:column;gap:7px;flex:1;min-height:0;padding-top:9px}
+.flip-bot .ring{width:30px;height:30px;margin:0 auto}
+/* 바 폰 · 공지 */
+.dv-bar .dv-body{display:flex;flex-direction:column;gap:8px;padding:13px 14px 14px;--rad:24px 24px 34px 34px}
+.dv-bar .slit{width:32%}
+.dv-bar .dv-scr{flex:0 0 36%}
+.bar-nav{display:flex !important;align-items:center;justify-content:space-between}
+.bar-nav .ring{width:36px;height:36px}
+.bar-nav .pill{width:24px;height:10px;border-radius:4px 12px 4px 12px}
+.bar-nav .pill:last-child{border-radius:12px 4px 12px 4px}
+/* 슬라이드폰 · 프로필 */
+.dv-slide .dv-body{display:flex;flex-direction:column;gap:8px;padding:12px;--rad:22px}
+.dv-slide .slit{width:30%}
+.dv-slide .dv-scr{flex:0 0 44%}
+.slide-low{display:flex !important;flex-direction:column;gap:7px;flex:1;min-height:0;margin:2px -12px -12px;padding:9px 12px 11px;border-top:2px solid var(--line);border-radius:0 0 19px 19px;background:linear-gradient(#5a62c8,#3e449e)}
+.slide-nav{display:flex !important;align-items:center;justify-content:space-between}
+.slide-nav .ring{width:30px;height:30px}
+.slide-nav .pill{width:22px;height:10px}
+
+.dn-foot{position:relative;z-index:2;text-align:center;margin:0;font:12px/1.4 'Galmuri11',sans-serif;color:#a7a2e6}
+
+/* 오브젝트 (장식) */
+.ob{position:absolute;pointer-events:none;z-index:50;filter:url(#dnL1) drop-shadow(0 0 6px rgba(255,190,235,.5))}
+.ob svg{display:block;width:100%;height:auto;overflow:visible}
+.ob-line{position:absolute;left:0;top:0;width:760px;height:910px;pointer-events:none;z-index:49}
+
+/* ── 가운데 큰 기기 ── */
+.pp{position:absolute;inset:0;z-index:100;opacity:0;transition:opacity .3s ease}
+.pp[hidden]{display:none}
+.pp.is-open{opacity:1}
+.pp-dim{position:absolute;inset:0;cursor:pointer;background:rgba(14,14,44,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pp-set{position:absolute;left:0;right:0;margin:0 auto;display:flex;align-items:center;gap:18px;padding:22px 20px}
+.pp-shell{position:absolute;inset:0;border:2.5px solid var(--line);border-radius:48px;filter:url(#dnL1) drop-shadow(0 0 18px rgba(150,140,255,.35));
+  background:repeating-linear-gradient(118deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),linear-gradient(172deg,#a3a8f4,#7d83dc);
+  box-shadow:inset 0 0 0 2.5px rgba(220,215,255,.35),inset 0 5px 0 rgba(236,232,255,.4),7px 9px 0 rgba(8,8,32,.45)}
+.pp-side{position:relative;flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pp-side .grill{width:44px;height:52px}
+.pp-side .ring{width:60px;height:60px}
+.pp-scr{position:relative;flex:none;border:2.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--scr);box-shadow:0 0 0 3px rgba(220,215,255,.25)}
+.pp-screen{position:absolute;inset:0;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(140,130,255,.2),transparent 70%),var(--scr);
+  clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.22,.9,.3,1) .05s}
+.pp.is-open .pp-screen{clip-path:inset(0 0 0 0)}
+.pp-bar{position:relative;z-index:2;flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px 9px;
+  border-bottom:1px solid rgba(180,175,240,.2);font:12px/1 'Galmuri11',sans-serif;color:#c9c4f6}
+.pp-bar .ui-sig{height:11px}.pp-bar .ui-sig i{width:3px;background:#c9c4f6}
+.pp-bar .ui-sig i:nth-child(1){height:4px}.pp-bar .ui-sig i:nth-child(2){height:7px}.pp-bar .ui-sig i:nth-child(3){height:11px}
+.pp-bar .ui-bat{width:20px;height:10px;border-color:#c9c4f6;background:linear-gradient(90deg,#c9c4f6 65%,transparent 65%)}
+.pp-name{flex:1;font-weight:700;color:#fff}
+.pp-r{display:inline-flex;align-items:center;gap:10px}
+.pp-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;padding:18px 26px 26px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#8d92ea transparent}
+.pp-zap{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background-image:var(--grain);background-size:120px;background-color:#2c2f78;transition:opacity .15s}
+.is-zap .pp-zap{opacity:1;transition:none}
+.pp-ctl{width:84px;height:38px;flex:none;padding:0;border:2px solid var(--line);border-radius:12px;cursor:pointer;font:700 12px/1 'Galmuri11',sans-serif;color:var(--line);
+  background:linear-gradient(#f1eeff,#cbc5ff);box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.pp-ctl:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pp-ctl:focus-visible{outline:2px dashed #fff;outline-offset:3px}
+.pp-ctl--end{background:linear-gradient(#ffd0ea,#ff9fd0)}
+.pp-set.is-narrow{flex-direction:column;padding:16px 14px 14px;gap:14px}
+.pp-set.is-narrow .pp-shell{border-radius:30px}
+.pp-set.is-narrow .pp-side{width:100%;flex-direction:row;justify-content:space-between;gap:8px}
+.pp-set.is-narrow .pp-side .grill,.pp-set.is-narrow .pp-side .ring,.pp-set.is-narrow .pp-side-l{display:none}
+.pp-set.is-narrow .pp-ctl{flex:1;width:auto}
+.pp-set.is-narrow .pp-scroll{padding:14px 16px 20px}
+
+/* ── 채널 안 내용 ── */
+.dn-ch{display:none;color:#e4dfff}
+.dc-h{margin:0;font:700 21px/1.35 'Galmuri11',sans-serif;color:#fff;word-break:keep-all}
+.dc-sub{margin:6px 0 18px;font-size:13.5px;line-height:1.5;color:#a7a2e6}
+.dc-p{margin:0 0 12px;font-size:14.5px;line-height:1.85;word-break:keep-all}
+.dc-ph{position:relative;display:block;aspect-ratio:1;border:1.5px solid #8d92ea;border-radius:12px;overflow:hidden;background:radial-gradient(circle,rgba(180,175,240,.18) 1px,transparent 1.4px) 0 0/8px 8px,#1d1f52}
+.dc-ph::before{content:"✦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#8d92ea}
+.dc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dc-ph img[src=""]{display:none}
+.dc-prof{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
+.dc-tbl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:14.5px}
+.dc-tbl dt{font:700 12px/1.7 'Galmuri11',sans-serif;color:var(--pink);white-space:nowrap}
+.dc-tbl dd{margin:0;word-break:keep-all}
+.dc-note{margin:20px 0 0;padding:14px 16px;border-radius:12px;border:1px solid rgba(180,175,240,.3);background:rgba(141,146,234,.1);font-size:14.5px;line-height:1.8;word-break:keep-all}
+.dc-hr{position:relative;height:1px;margin:32px 0;background:linear-gradient(90deg,transparent,rgba(203,188,255,.55) 30%,rgba(203,188,255,.55) 44%,transparent 47%,transparent 53%,rgba(203,188,255,.55) 56%,rgba(203,188,255,.55) 70%,transparent)}
+.dc-hr::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffb6dd;font-size:12px;line-height:1}
+.dc-center{text-align:center}
+.dc-pair{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin:0 auto 16px;text-align:left}
+.dc-pair > div{flex:0 1 190px;min-width:0}
+.dc-pair-x{flex:none;align-self:stretch;justify-content:center;padding-bottom:var(--nh,48px)}
+.dc-pair:has(> div:nth-of-type(3)) > div{flex-basis:150px}
+.dc-pair:has(> div:nth-of-type(3)) .dc-pair-x small{display:none}
+.dc-pair:has(> div:nth-of-type(3)) .dc-pair-x b{font-size:20px}
+.is-narrow .dc-pair{gap:8px}
+.is-narrow .dc-pair-x{font-size:9px}
+.dc-pair-x{display:flex;flex-direction:column;align-items:center;gap:6px;font:11px/1.3 'Galmuri11',sans-serif;color:#a7a2e6;text-align:center}
+.dc-pair-x b{font-size:26px;color:var(--pink)}
+.dc-pair-n{margin-top:10px;text-align:center;font:700 14px/1.4 'Galmuri11',sans-serif;color:#fff}
+.dc-pair-n small{display:block;font:12.5px/1.5 'Pretendard',sans-serif;font-weight:400;color:#a7a2e6;word-break:keep-all}
+.dc-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dc-gal figure{margin:0}
+.dc-gal figcaption{margin-top:5px;font:10px/1 'Galmuri11',sans-serif;color:#8d89d0}
+.dc-dd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dc-dd li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;aspect-ratio:4/5;padding:16px 10px 14px;text-align:center;
+  border-radius:16px;border:1px solid rgba(180,175,240,.3);background:linear-gradient(180deg,rgba(141,146,234,.16),rgba(255,182,221,.08))}
+.dc-dd li{overflow:hidden;isolation:isolate}
+.dc-dd li img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.dc-dd li img[src=""]{display:none}
+.dc-dd li::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(180,175,240,.14) 1px,transparent 1.4px) 0 0/9px 9px}
+.dc-dd li:has(img:not([src=""]))::after{background:linear-gradient(180deg,rgba(18,19,53,.55) 0%,rgba(18,19,53,.1) 30%,rgba(18,19,53,.1) 55%,rgba(18,19,53,.8) 100%)}
+.dc-dd li:has(img:not([src=""])) strong,.dc-dd li:has(img:not([src=""])) b,.dc-dd li:has(img:not([src=""])) span{text-shadow:0 1px 6px rgba(10,10,40,.8)}
+.dc-dd li:has(img:not([src=""])) span{color:#e4dfff;border-top-color:rgba(255,255,255,.35)}
+.dc-dd li:has(img:not([src=""])) b{padding:10px 14px 9px;border-radius:14px;background:rgba(22,23,64,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2)}
+.dc-dd li::before{z-index:2;content:"";position:absolute;left:50%;top:-5px;width:26px;height:10px;margin-left:-13px;border-radius:5px;background:rgba(203,197,255,.5)}
+.dc-dd strong{display:block;font:700 13px/1.4 'Galmuri11',sans-serif;color:#fff;word-break:keep-all}
+.dc-dd b{display:block;font:700 28px/1 'Galmuri11',sans-serif;color:var(--pink)}
+.dc-dd b small{display:block;margin-top:8px;font:11px 'Galmuri11',sans-serif;color:#c9c4f6}
+.dc-dd span{display:block;width:100%;padding-top:8px;border-top:1px dashed rgba(180,175,240,.3);font:11px 'Galmuri11',sans-serif;color:#a7a2e6}
+.is-narrow .dc-dd{gap:8px}
+.is-narrow .dc-dd li{padding:12px 6px 10px}
+.is-narrow .dc-dd b{font-size:20px}
+.is-narrow .dc-dd strong{font-size:11px}
+.dc-tl{list-style:none;margin:0;padding:0}
+.dc-tl li{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(180,175,240,.22);font-size:14.5px;line-height:1.7;word-break:keep-all}
+.dc-tl b{font:700 12px/1.8 'Galmuri11',sans-serif;color:var(--pink)}
+.dc-tl strong{display:block;font:700 14px/1.6 'Galmuri11',sans-serif;color:#fff}
+.dc-now{display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:rgba(141,146,234,.12);border:1px solid rgba(180,175,240,.28);margin-bottom:14px}
+.dc-now .dc-ph{width:76px;flex:none;border-radius:10px}
+.dc-now b{display:block;font:700 15px/1.4 'Galmuri11',sans-serif;color:#fff}
+.dc-now small{display:block;font-size:13px;color:#a7a2e6}
+.dc-now .prog{height:5px;margin-top:10px;--p:38%}
+.dc-list{list-style:none;margin:0;padding:0;counter-reset:t}
+.dc-list li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px dashed rgba(180,175,240,.2);font-size:14px}
+.dc-list li::before{counter-increment:t;content:counter(t);font:12px 'Galmuri11',sans-serif;color:#8d89d0;text-align:center}
+.dc-list span{word-break:keep-all}
+.dc-list small{color:#a7a2e6}
+.dc-list em{font:normal 11px 'Galmuri11',sans-serif;color:#8d89d0}
+.dc-nt{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dc-nt li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(180,175,240,.28);background:rgba(141,146,234,.08)}
+.dc-nt li.pin{border-color:rgba(255,182,221,.55);background:linear-gradient(180deg,rgba(255,182,221,.14),rgba(141,146,234,.08))}
+.dc-nt div{display:flex;align-items:center;gap:8px;min-width:0}
+.dc-nt em{flex:none;padding:3px 8px 2px;border-radius:99px;background:var(--pink);color:#2d3080;font:700 10px/1.3 'Galmuri11',sans-serif;font-style:normal}
+.dc-nt strong{font:700 14px/1.5 'Galmuri11',sans-serif;color:#fff;word-break:keep-all}
+.dc-nt time{grid-column:2;grid-row:1;align-self:center;font:11px 'Galmuri11',sans-serif;color:#8d89d0}
+.dc-nt p{grid-column:1/3;margin:0;font-size:14px;line-height:1.75;color:#ddd6ff;word-break:keep-all}
+.dc-sms{display:grid;gap:10px}
+.dc-sms p{max-width:78%;margin:0;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#2c2f78;font-size:14px;line-height:1.7;word-break:keep-all}
+.dc-sms p.me{justify-self:end;border-radius:16px 16px 4px 16px;background:#a3a8f4;color:#1d1e52}
+.dc-sms time{display:block;font:10px 'Galmuri11',sans-serif;color:#8d89d0;text-align:center}
+.dc-menu{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.dc-menu button{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;border:1px solid rgba(180,175,240,.25);border-radius:14px;background:rgba(141,146,234,.08);cursor:pointer;transition:background .15s,border-color .15s}
+.dc-menu button:hover,.dc-menu button:focus-visible{background:rgba(255,182,221,.14);border-color:var(--pink);outline:none}
+.dc-menu i{font-style:normal;font-size:20px;line-height:1;color:var(--pink)}
+.dc-menu span{font:700 11.5px/1 'Galmuri11',sans-serif;color:#fff}
+.dc-end{text-align:center;padding-top:6px}
+.dc-end big{display:block;font:700 21px/1.4 'Galmuri11',sans-serif;color:#fff}
+.dc-end time{display:block;margin:6px 0 20px;font:700 30px/1 'Galmuri11',sans-serif;color:var(--pink)}
+.dc-credit{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.dc-credit div{padding:12px;border-radius:12px;background:rgba(141,146,234,.1);border:1px solid rgba(180,175,240,.25);font-size:14px;word-break:keep-all}
+.dc-credit small{display:block;margin-bottom:4px;font:11px 'Galmuri11',sans-serif;color:var(--pink)}
+.dc-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.dc-links a,.dc-links button{display:inline-block;padding:9px 15px;border:1.5px solid #a3a8f4;border-radius:99px;background:transparent;color:#efeaff;text-decoration:none;font:700 12px/1 'Galmuri11',sans-serif;cursor:pointer}
+.dc-links a:hover,.dc-links button:hover{border-color:var(--pink);color:#ffd6ec}
+.is-narrow .dc-h{font-size:18px}
+.is-narrow .dc-prof{grid-template-columns:96px 1fr;gap:14px}
+.is-narrow .dc-gal{grid-template-columns:repeat(3,1fr);gap:8px}
+.is-narrow .dc-menu{grid-template-columns:repeat(3,1fr);gap:8px}
+.is-narrow .dc-credit{grid-template-columns:1fr}
+.is-narrow .dc-tl li{grid-template-columns:1fr;gap:2px}
+@media (prefers-reduced-motion:reduce){.dv,.pp,.pp-screen,.cd-disc{transition:none}}
+</style>
+
+<div class="dn" tabindex="-1">
+  <!-- 손그림 선 효과 -->
+  <svg class="dn-defs" aria-hidden="true"><filter id="dnL1" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter><filter id="dnL2" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6.5"/></filter></svg>
+  <div class="dn-sky"></div>
+  <div class="dn-frame"></div>
+
+  <div class="dn-wrap">
+    <div class="dn-stage">
+      <div class="dn-title"><b>🍪의 주파수</b><span>기기를 눌러 채널을 맞춰 주세요</span></div>
+
+      <!-- ── 1줄 ── -->
+      <!-- PMP · 처음 화면 -->
+      <button type="button" class="dv dv-pmp c-a" data-ch="onair" aria-label="처음 화면" style="left:40px;top:64px;width:520px;height:192px">
+        <span class="dv-lab"><b>처음 화면</b></span>
+        
+        <span class="dt dt-sh bk" style="left:58px;top:-8px;width:74px"></span><span class="dt dt-sh bk" style="right:58px;top:-8px;width:74px"></span><span class="dt dt-eng" style="left:50%;top:5px;transform:translateX(-50%)">LUV PORTABLE</span><span class="dt dt-led bl" style="left:30px;top:24px"></span><span class="dt dt-stk" style="left:22px;bottom:16px;width:26px;transform:rotate(-12deg)"><svg viewBox="0 0 40 36"><path d="M20 34C7 25 2 18 2 11A9 9 0 0 1 20 7a9 9 0 0 1 18 4c0 7-5 14-18 23Z" fill="#ffc4e4" stroke="#fff" stroke-width="3.5"/><path d="M10 12q2-4 6-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <span class="dv-body">
+          <span class="pmp-l"><span class="dpad"><svg viewBox="0 0 58 58"><defs><linearGradient id="dpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e4fd"/><stop offset=".5" stop-color="#c4c8fa"/><stop offset="1" stop-color="#a3a8ec"/></linearGradient></defs><path d="M20 5a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v15h15a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-15v15a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5v-15h-15a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5h15Z" fill="url(#dpG)"/><path d="M22.5 6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><path d="M5 22.5h12" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".5"/><g fill="rgba(45,48,128,.42)"><path d="M29 6.5l3.2 4h-6.4Z"/><path d="M29 51.5l3.2-4h-6.4Z"/><path d="M6.5 29l4-3.2v6.4Z"/><path d="M51.5 29l-4-3.2v6.4Z"/></g><circle cx="29" cy="29" r="5" fill="rgba(45,48,128,.16)"/><path d="M25.5 27.5a4 4 0 0 1 7 0" fill="none" stroke="rgba(45,48,128,.25)" stroke-width="1.2"/></svg></span><span class="grill"></span></span>
+          <span class="dv-scr">
+            <span class="ui">
+              <span class="ui-bar"><span class="ui-sig"><i></i><i></i><i></i></span><span>○○ CH</span><span class="ui-bat"></span></span>
+              <span class="ui-mid">
+                <span class="win">
+                  <span class="win-h"><span>SYSTEM</span><i>✕</i></span>
+                  <span class="win-b">
+                    <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#ffb6dd" stroke-width="2"/><path d="M9 15l4 4 8-9" fill="none" stroke="#ffb6dd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span style="text-align:left"><span class="ui-t" style="display:block;--t:13px">🍪의 주파수</span><span class="ui-s" style="display:block">연결되었어요</span><span class="win-ok">확인</span></span>
+                  </span>
+                </span>
+              </span>
+            </span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="pmp-r"><span class="abxy"><i class="btn" style="--kc:#ffc4e4"></i><i class="btn"></i><i class="btn"></i><i class="btn"></i></span><i class="pill"></i></span>
+        </span>
+      </button>
+
+      <!-- MP3 · 플레이리스트 -->
+      <button type="button" class="dv dv-mp3 c-b" data-ch="playlist" aria-label="플레이리스트" style="left:572px;top:64px;width:148px;height:192px">
+        <span class="dv-lab"><b>플레이리스트</b></span>
+        <span class="dt dt-txt" style="left:12px;top:-2px;transform:translateY(-100%)"></span>
+        <span class="dt dt-pill bk" style="right:26px;top:-6px;width:22px;height:10px;--kc:#ffc4e4"></span>
+        <span class="dv-body">
+          <span class="dv-scr">
+            <span class="ui">
+              <span class="ui-bar"><span>♪ 재생 중</span><span class="ui-bat"></span></span>
+              <span class="alb"><i></i><span><span class="ui-t" style="display:block;--t:10px">노래 제목</span><span class="ui-s">아티스트</span></span></span>
+              <span class="prog"></span>
+            </span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="wheel"><b class="w1">MENU</b><b class="w2"><svg viewBox="0 0 12 8"><path d="M1 .5 5.5 4 1 7.5Z"/><rect x="7.2" y=".8" width="1.5" height="6.4" rx=".5"/><rect x="9.8" y=".8" width="1.5" height="6.4" rx=".5"/></svg></b><b class="w3"><svg viewBox="0 0 12 8"><rect x=".5" y=".8" width="1.4" height="6.4" rx=".5"/><path d="M6.5.8 2.6 4l3.9 3.2Z M11 .8 7.1 4 11 7.2Z"/></svg></b><b class="w4"><svg viewBox="0 0 12 8"><path d="M1 .8 4.9 4 1 7.2Z M5.5.8 9.4 4 5.5 7.2Z"/><rect x="10.1" y=".8" width="1.4" height="6.4" rx=".5"/></svg></b></span>
+        </span>
+      </button>
+
+      <!-- ── 2줄 ── -->
+      <!-- 안테나폰 · 페어 -->
+      <button type="button" class="dv dv-ant c-d" data-ch="pair" aria-label="페어" style="left:40px;top:270px;width:140px;height:300px">
+        <span class="dv-lab"><b>페어</b></span>
+        <span class="dt dt-txt" style="left:50%;bottom:7px;transform:translateX(-50%)">✆ 0 1 0</span>
+        <span class="dt dt-pill bk" style="right:20px;top:-14px;width:14px;height:24px;border-radius:7px 7px 2px 2px;--kc:#2f357e"></span><span class="dt dt-eng lt" style="left:50%;top:9px;transform:translateX(-50%)">LUV CALL</span>
+        <span class="dv-body">
+          <span class="ant-nub"></span>
+          <span class="dv-scr">
+            <span class="ui">
+              <span class="ui-bar"><span class="ui-sig"><i></i><i></i><i></i></span><span class="ui-bat"></span></span>
+              <span class="ui-mid">
+                <svg width="30" height="20" viewBox="0 0 30 20"><path d="M8 17C3 13 1 10 1 7a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 3-2 6-7 10Z" fill="#ffb6dd"/><path d="M22 17c-5-4-7-7-7-10a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 3-2 6-7 10Z" fill="none" stroke="#ffb6dd" stroke-width="1.6"/></svg>
+                <span class="ui-t">통화 중</span><span class="ui-s">페어</span>
+              </span>
+            </span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="ant-row"><i class="pill"></i><span class="ring"></span><i class="pill"></i></span>
+          <span class="keys"></span>
+        </span>
+      </button>
+
+      <!-- 디카 · 갤러리 -->
+      <button type="button" class="dv dv-cam c-b" data-ch="gallery" aria-label="갤러리" style="left:192px;top:270px;width:368px;height:180px">
+        <span class="dv-lab"><b>갤러리</b></span>
+        <span class="dt dt-txt" style="right:30px;top:30px">W ◂ ▸ T</span><span class="dt dt-scw" style="left:8px;bottom:8px"></span><span class="dt dt-scw" style="right:8px;bottom:8px"></span>
+        <span class="dt dt-dial bk" style="left:40px;top:-9px;width:50px"></span><span class="dt dt-pill bk" style="right:-6px;top:38px;width:12px;height:22px;border-radius:3px;--kc:#8f95e4"></span>
+        <span class="cam-shut"></span>
+        <span class="dv-body">
+          <span class="dv-scr">
+            <span class="ui">
+              <span class="cam-rec">REC</span><span class="cam-cnt">0024</span><span class="cam-cross"></span>
+              <span class="ui-mid" style="justify-content:flex-end;padding-bottom:8px"><span class="ui-t">갤러리</span></span>
+            </span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="cam-r"><small>LUV SHOT</small><span class="ring" style="--rc:#ffc4e4"></span><i class="pill"></i><i class="pill"></i></span>
+        </span>
+      </button>
+
+      <!-- 삐삐 · 배너 -->
+      <button type="button" class="dv dv-pgr c-c" data-ch="banner" aria-label="배너" style="left:192px;top:462px;width:178px;height:108px">
+        <span class="dv-lab"><b>배너</b></span>
+        <span class="dt dt-scw" style="left:7px;top:7px;width:7px;height:7px"></span><span class="dt dt-scw" style="right:7px;bottom:7px;width:7px;height:7px"></span>
+        <span class="dt dt-pill bk" style="left:34%;top:-8px;width:32%;height:12px;border-radius:5px 5px 0 0;--kc:#3e449e"></span><span class="dt dt-led" style="right:16px;top:10px"></span><span class="dt dt-eng lt" style="left:16px;bottom:5px">LUV BEEP</span>
+        <span class="dv-body">
+          <span class="dv-scr">
+            <span class="ui"><span class="ui-mid" style="align-items:flex-start;text-align:left;gap:3px"><span class="ui-t" style="color:#cdeeff;text-shadow:none">★ 수신 3건</span><span class="ui-s" style="color:#9fc6e6">이웃 배너</span></span></span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="pgr-b"><i class="pill"></i><i class="pill"></i></span>
+        </span>
+      </button>
+
+      <!-- CD 플레이어 · 끝인사 -->
+      <button type="button" class="dv dv-cd c-a" data-ch="end" aria-label="끝인사" style="left:382px;top:462px;width:178px;height:108px">
+        <span class="dv-lab"><b>끝인사</b></span>
+        <span class="dt dt-txt" style="left:22px;bottom:5px">ESP · ANTI-SKIP</span><span class="dt dt-scw" style="right:9px;bottom:8px;width:7px;height:7px"></span>
+        <span class="dt dt-dot" style="right:12px;top:9px;width:7px;height:7px"></span>
+        <span class="dv-body">
+          <span class="cd-lid"><span class="cd-disc"></span></span>
+          <span class="dv-scr">
+            <span class="ui" style="padding:4px 6px"><span class="ui-mid" style="gap:2px"><span class="ui-t" style="--t:11px;white-space:nowrap">☾ 끝인사</span><span class="ui-s">TRACK 99</span></span></span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+        </span>
+      </button>
+
+      <!-- 슬라이드폰 · 프로필 -->
+      <button type="button" class="dv dv-slide c-a" data-ch="profile" aria-label="프로필" style="left:572px;top:270px;width:148px;height:300px">
+        <span class="dv-lab"><b>프로필</b></span>
+        <span class="dt dt-dot" style="right:14px;top:10px"></span><span class="dt dt-seam" style="left:8px;right:8px;top:154px"></span>
+        <span class="dv-body">
+          <span class="slit"></span>
+          <span class="dv-scr">
+            <span class="ui">
+              <span class="ui-bar"><span class="ui-sig"><i></i><i></i><i></i></span><span class="ui-bat"></span></span>
+              <span class="ui-mid">
+                <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="13" r="7" fill="none" stroke="#d6d1ff" stroke-width="2"/><path d="M5 31c1-7 6-10 12-10s11 3 12 10" fill="none" stroke="#d6d1ff" stroke-width="2" stroke-linecap="round"/><path d="M27 4l1.2 2.8 2.8 1.2-2.8 1.2L27 12l-1.2-2.8L23 8l2.8-1.2Z" fill="#ffb6dd"/></svg>
+                <span class="ui-t">프로필</span>
+              </span>
+            </span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="slide-low">
+            <span class="slide-nav"><i class="pill"></i><span class="ring" style="--rc:#ffc4e4"></span><i class="pill"></i></span>
+            <span class="keys"></span>
+          </span>
+        </span>
+      </button>
+
+      <!-- ── 3줄 ── -->
+      <!-- PDA · 연표 -->
+      <button type="button" class="dv dv-pda c-c" data-ch="dday" aria-label="디데이" style="left:40px;top:582px;width:200px;height:290px">
+        <span class="dv-lab"><b>디데이</b></span>
+        <span class="dt dt-scw" style="left:8px;bottom:8px"></span><span class="dt dt-scw" style="right:8px;bottom:8px"></span>
+        <span class="dt dt-pill" style="left:50%;top:5px;width:34px;height:7px;margin-left:-17px;--kc:#1c1d4c"></span><span class="dt dt-pen bk" style="right:14px;top:-18px;height:60px"></span><span class="dt dt-eng lt" style="left:18px;bottom:52px">LUV PALM</span>
+        <span class="dv-body">
+          <span class="dv-scr">
+            <span class="ui">
+              <span class="ui-bar"><span>2026.10</span><span class="ui-bat"></span></span>
+              <span class="cal">
+                <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i>
+                <i>8</i><i>9</i><i>10</i><i class="on">11</i><i>12</i><i>13</i><i>14</i>
+                <i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i>
+                <i>22</i><i>23</i><i class="on">24</i><i>25</i><i>26</i><i>27</i><i>28</i>
+              </span>
+              <span class="ui-mid" style="gap:2px"><span class="ui-t dd-big" style="--t:20px">D+0</span><span class="ui-s dd-cap">디데이</span></span>
+            </span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="pda-row"><i class="btn"></i><i class="btn"></i><span class="ring"></span><i class="btn"></i><i class="btn"></i></span>
+        </span>
+      </button>
+
+      <!-- 플립폰 · 방명록 -->
+      <button type="button" class="dv dv-flip c-b" data-ch="guestbook" aria-label="방명록" style="left:252px;top:582px;width:142px;height:290px">
+        <span class="dv-lab"><b>방명록</b></span>
+        <span class="dt dt-stk" style="right:9px;top:3px;width:17px;transform:rotate(14deg)"><svg viewBox="0 0 40 36"><path d="M20 34C7 25 2 18 2 11A9 9 0 0 1 20 7a9 9 0 0 1 18 4c0 7-5 14-18 23Z" fill="#ffc4e4" stroke="#fff" stroke-width="3.5"/><path d="M10 12q2-4 6-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="dt dt-pill bk" style="left:14px;top:-7px;width:12px;height:12px;border-radius:6px 6px 2px 2px;--kc:#a3a8f4"></span>
+        <span class="dv-body">
+          <span class="flip-top">
+            <span class="slit"></span>
+            <span class="dv-scr">
+              <span class="ui">
+                <span class="ui-bar"><span class="ui-sig"><i></i><i></i><i></i></span><span>5:24</span><span class="ui-bat"></span></span>
+                <span class="ui-mid">
+                  <svg width="30" height="22" viewBox="0 0 30 22"><rect x="1.5" y="1.5" width="27" height="19" rx="3" fill="none" stroke="#d6d1ff" stroke-width="2"/><path d="M2 3l13 10L28 3" fill="none" stroke="#d6d1ff" stroke-width="2"/><circle cx="26" cy="3" r="4" fill="#ff9fd0"/></svg>
+                  <span class="ui-t">새 메시지 1</span>
+                </span>
+                <span class="ui-soft"><span>읽기</span><span>닫기</span></span>
+              </span>
+              <img src="" alt=""><span class="dv-tone"></span>
+            </span>
+          </span>
+          <span class="flip-hinge"></span>
+          <span class="flip-bot"><span class="ring" style="--rc:#ffc4e4"></span><span class="keys"></span></span>
+        </span>
+      </button>
+
+      <!-- 바 폰 · 공지 -->
+      <button type="button" class="dv dv-bar c-d" data-ch="notice" aria-label="공지" style="left:406px;top:582px;width:154px;height:290px">
+        <span class="dv-lab"><b>공지</b></span>
+        <span class="dt dt-txt" style="left:50%;bottom:7px;transform:translateX(-50%);color:rgba(220,215,255,.5);text-shadow:none">LUV MOBILE</span>
+        <span class="dt dt-stk" style="left:10px;top:12px;width:20px;transform:rotate(-14deg)"><svg viewBox="0 0 40 40"><path d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1Z" fill="#fff3a8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <span class="dv-body">
+          <span class="grill" style="height:9px;width:46px;margin:0 auto;flex:none;background:radial-gradient(circle,#8d92ea 1.4px,transparent 1.8px);background-size:7px 7px;background-repeat:space"></span>
+          <span class="dv-scr">
+            <span class="ui">
+              <span class="ui-bar"><span class="ui-sig"><i></i><i></i><i></i></span><span class="ui-bat"></span></span>
+              <span class="ui-mid">
+                <svg width="34" height="26" viewBox="0 0 34 26"><path d="M4 2h26a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H14l-7 6v-6H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z" fill="none" stroke="#d6d1ff" stroke-width="2"/><path d="M17 6v6" stroke="#ffb6dd" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="15.5" r="1.4" fill="#ffb6dd"/></svg>
+                <span class="ui-t">새 공지 3</span><span class="ui-s">공지</span>
+              </span>
+            </span>
+            <img src="" alt=""><span class="dv-tone"></span>
+          </span>
+          <span class="bar-nav"><i class="pill"></i><span class="ring" style="--rc:#ffc4e4"></span><i class="pill"></i></span>
+          <span class="keys"></span>
+        </span>
+      </button>
+
+      <!-- 하트 키링 · 숨은 채널 -->
+      <button type="button" class="dv" data-ch="secret" aria-label="하트 키링" style="left:572px;top:582px;width:148px;height:290px">
+        <span class="dv-lab"><b>?</b></span>
+        <svg class="kr" viewBox="0 0 148 290" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+          <defs>
+            <linearGradient id="kbM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaff"/><stop offset=".4" stop-color="#cfccf5"/><stop offset=".7" stop-color="#9592d6"/><stop offset="1" stop-color="#e6e3ff"/></linearGradient>
+            <linearGradient id="kbH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9f2ff"/><stop offset=".3" stop-color="#e9d2ff"/><stop offset=".55" stop-color="#ffd2ec"/><stop offset=".8" stop-color="#d6f7ea"/><stop offset="1" stop-color="#c7c2ff"/></linearGradient>
+            <clipPath id="kbC"><path d="M50 90C20 72 4 54 4 34C4 18 16 8 29 8C38 8 44 12 46.6 17A7.5 7.5 0 1 1 53.4 17C56 12 62 8 71 8C84 8 96 18 96 34C96 54 80 72 50 90Z"/></clipPath>
+          </defs>
+          <g class="kr-sw" transform="translate(0 14)">
+            <!-- 작은 고리 뒤쪽 반 (구멍 너머) -->
+            <path d="M74 102A8 8 0 0 1 74 118" fill="none" stroke="#2d3080" stroke-width="4.6" stroke-linecap="round" opacity=".55"/>
+            <path d="M74 102A8 8 0 0 1 74 118" fill="none" stroke="#b9b6ee" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+            <!-- 오로라 아크릴 하트 -->
+            <g transform="translate(-1 98) scale(1.5)">
+              <path d="M50 90C20 72 4 54 4 34C4 18 16 8 29 8C38 8 44 12 46.6 17A7.5 7.5 0 1 1 53.4 17C56 12 62 8 71 8C84 8 96 18 96 34C96 54 80 72 50 90Z" fill="#6f6cc4" opacity=".5" transform="translate(2 2.6)"/>
+              <path d="M50 90C20 72 4 54 4 34C4 18 16 8 29 8C38 8 44 12 46.6 17A7.5 7.5 0 1 1 53.4 17C56 12 62 8 71 8C84 8 96 18 96 34C96 54 80 72 50 90Z" fill="url(#kbH)" opacity=".7"/>
+              <g clip-path="url(#kbC)" opacity=".7"><path d="M-10 60L60-10M10 80L80 10M40 100L110 30" stroke="#fff" stroke-width="6" opacity=".45"/></g>
+              <path d="M50 90C20 72 4 54 4 34C4 18 16 8 29 8C38 8 44 12 46.6 17A7.5 7.5 0 1 1 53.4 17C56 12 62 8 71 8C84 8 96 18 96 34C96 54 80 72 50 90Z" fill="none" stroke="#2d3080" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M50 90C20 72 4 54 4 34C4 18 16 8 29 8C38 8 45 13 50 21C55 13 62 8 71 8C84 8 96 18 96 34C96 54 80 72 50 90Z" fill="none" stroke="#fff" stroke-width="1.1" opacity=".8" transform="translate(9 11) scale(.82)"/>
+              <circle cx="50" cy="13" r="2.8" fill="#1d1e52"/>
+              <circle cx="50" cy="13" r="3.9" fill="none" stroke="url(#kbM)" stroke-width="1.1"/>
+              <g class="kr-tw"><path d="M0-7C.8-2 2-.8 7 0 2 .8.8 2 0 7-.8 2-2 .8-7 0-2-.8-.8-2 0-7Z" fill="#fff" transform="translate(50 47) scale(2)"/></g>
+              <path d="M0-7C.8-2 2-.8 7 0 2 .8.8 2 0 7-.8 2-2 .8-7 0-2-.8-.8-2 0-7Z" fill="#ffd2ec" transform="translate(30 37) scale(.75)"/>
+              <path d="M0-7C.8-2 2-.8 7 0 2 .8.8 2 0 7-.8 2-2 .8-7 0-2-.8-.8-2 0-7Z" fill="#ffd2ec" transform="translate(70 59) scale(.85)"/>
+              <g fill="#fff" opacity=".9"><circle cx="24" cy="52" r="1"/><circle cx="72" cy="34" r="1.2"/><circle cx="60" cy="71" r=".9"/><circle cx="38" cy="63" r="1"/><circle cx="80" cy="46" r=".9"/></g>
+              
+              <path d="M86 52C82 62 74 70 64 76" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+            </g>
+            <!-- 열쇠고리 링 -->
+            <circle cx="74" cy="81" r="22" fill="none" stroke="#2d3080" stroke-width="5.6"/>
+            <circle cx="74" cy="81" r="22" fill="none" stroke="url(#kbM)" stroke-width="2.8"/>
+            <path d="M94 67A24.4 24.4 0 0 1 97.6 87.3" fill="none" stroke="#2d3080" stroke-width="5" stroke-linecap="round"/>
+            <path d="M94 67A24.4 24.4 0 0 1 97.6 87.3" fill="none" stroke="url(#kbM)" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M53.3 73.5A22 22 0 0 1 66.5 60.3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- 작은 고리 앞쪽 반 -->
+            <path d="M74 102A8 8 0 0 0 74 118" fill="none" stroke="#2d3080" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M74 102A8 8 0 0 0 74 118" fill="none" stroke="url(#kbM)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M68.6 106.5a7 7 0 0 1 3-3" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </button>
+
+      <!-- ── 오브젝트 ── -->
+      <svg class="ob-line" viewBox="0 0 760 910"><g fill="none" stroke="#e8e4ff" stroke-width="1.2" opacity=".55">
+        <path d="M71 107 L 37 301 L 117 521 L 237 613"/><path d="M237 613 L 393 561 L 566 456 L 651 301"/>
+      </g></svg>
+      <!-- 번개 -->
+      <span class="ob" style="left:76px;top:10px;width:86px"><svg viewBox="0 0 120 80"><g fill="#e4cdfc" stroke="#2d3080" stroke-width="2.5" stroke-linejoin="round"><path d="M14 6h20l-10 22h12L14 62l6-28H8Z"/><path d="M54 2h20L64 24h12L54 58l6-28H48Z"/><path d="M92 10h20l-10 22h12L92 66l6-28H86Z"/></g></svg></span>
+      <!-- 반짝이 -->
+      <span class="ob" style="left:60px;top:96px;width:22px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#fff"/></svg></span>
+      <span class="ob" style="left:27px;top:291px;width:20px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#fff"/></svg></span>
+      <span class="ob" style="left:107px;top:511px;width:20px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#ffd0ea"/></svg></span>
+      <span class="ob" style="left:227px;top:603px;width:20px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#fff"/></svg></span>
+      <span class="ob" style="left:383px;top:551px;width:20px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#fff"/></svg></span>
+      <span class="ob" style="left:556px;top:446px;width:20px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#ffd0ea"/></svg></span>
+      <span class="ob" style="left:641px;top:291px;width:20px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#fff"/></svg></span>
+      <span class="ob" style="left:690px;top:552px;width:26px"><svg viewBox="0 0 100 100"><path d="M50 0C54 38 62 46 100 50 62 54 54 62 50 100 46 62 38 54 0 50 38 46 46 38 50 0Z" fill="#fff"/></svg></span>
+      <!-- 큰 별 · 방울 -->
+      <span class="ob" style="left:604px;top:18px;width:40px;transform:rotate(-12deg)"><svg viewBox="0 0 100 100"><path d="M50 4 62 36 96 38 70 59 79 93 50 74 21 93 30 59 4 38 38 36Z" fill="#8d92ea" stroke="#2d3080" stroke-width="5" stroke-linejoin="round"/><path d="M38 40 48 20" stroke="#dcd7ff" stroke-width="4" stroke-linecap="round"/></svg></span>
+
+      <!-- 후광 별 친구들 -->
+      <span class="ob ob-buddy" style="left:468px;top:92px;width:40px"></span>
+      <span class="ob ob-buddy" style="left:512px;top:146px;width:36px"></span>
+      <span class="ob ob-buddy" style="left:548px;top:206px;width:40px"></span>
+      <span class="ob ob-buddy" style="left:604px;top:252px;width:36px"></span>
+      <span class="ob ob-buddy" style="left:552px;top:326px;width:34px"></span>
+      <span class="ob ob-buddy" style="left:548px;top:418px;width:36px"></span>
+      <span class="ob ob-buddy" style="left:566px;top:536px;width:34px"></span>
+      <span class="ob ob-buddy" style="left:612px;top:566px;width:38px"></span>
+      <span class="ob ob-buddy" style="left:668px;top:600px;width:32px"></span>
+    </div>
+  </div>
+
+  <p class="dn-foot">기기를 누르면 크게 켜져요</p>
+
+  <!-- ═════════ 가운데 큰 기기 ═════════ -->
+  <div class="pp" hidden>
+    <div class="pp-dim" data-act="close"></div>
+    <div class="pp-set" role="dialog" aria-label="채널 화면">
+      <div class="pp-shell"></div>
+      <div class="pp-side pp-side-l"><span class="grill"></span><span class="ring" style="--rc:#ffc4e4"></span><span class="grill"></span></div>
+      <div class="pp-scr">
+        <div class="pp-screen">
+          <div class="pp-bar"><span class="ui-sig"><i></i><i></i><i></i></span><span class="pp-name">처음 화면</span><span class="pp-r"><span class="pp-clock">--:--</span><span class="ui-bat"></span></span></div>
+          <div class="pp-scroll">
+
+            <section class="dn-ch" data-ch="onair" data-name="처음 화면">
+              <h2 class="dc-h">🍪의 주파수</h2>
+              <p class="dc-sub">🍪의 맛있는 쿠키 가게</p>
+              <p class="dc-p">쌓여 있는 기기를 하나씩 켜 보면 저마다 다른 이야기가 나와요. 아래에서 바로 골라도 돼요.</p>
+              <ul class="dc-menu">
+                <li><button type="button" data-go="notice"><i>!</i><span>공지</span></button></li>
+                <li><button type="button" data-go="profile"><i>✦</i><span>프로필</span></button></li>
+                <li><button type="button" data-go="pair"><i>♡</i><span>페어</span></button></li>
+                <li><button type="button" data-go="gallery"><i>◎</i><span>갤러리</span></button></li>
+                <li><button type="button" data-go="dday"><i>▦</i><span>디데이</span></button></li>
+                <li><button type="button" data-go="playlist"><i>♪</i><span>플레이리스트</span></button></li>
+                <li><button type="button" data-go="guestbook"><i>✉</i><span>방명록</span></button></li>
+                <li><button type="button" data-go="banner"><i>★</i><span>배너</span></button></li>
+                <li><button type="button" data-go="end"><i>☾</i><span>끝인사</span></button></li>
+              </ul>
+            </section>
+
+            <section class="dn-ch" data-ch="profile" data-name="프로필">
+              <div class="dc-prof">
+                <span class="dc-ph"><img src="assets/img/0003.webp"> alt=""></span>
+                <div>
+                  <h2 class="dc-h">베스퍼</h2>
+                  <p class="dc-sub">서백야</p>
+                  <dl class="dc-tbl">
+                    <dt>페어</dt><dd>밥버스 / 메스머</dd>
+                    <dt>나이</dt><dd>24세</dd>
+                    <dt>키</dt><dd>178cm</dd>
+                    <dt>좋아하는 것</dt><dd>고요, 그림자, 밤하늘</dd>
+                    <dt>싫어하는 것</dt><dd>간섭, 숨기는 것</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="dc-note">
+[ 외형 ]<br>
+1 boy, pale skin, pale gray lips, expressionless, slender, gray beige hair, low-braided long ponytail, hair over left eye, long sidelocks, dark green blue eyes, droopy eyes, pearl purple eyeshadow, mole under right eye, red tassel piercing,<br><br>
+
+[ 의상 ]<br>
+black coat on shoulders, dark green blue lining, black dress shirt, black pants, black formal shoes,</p>
+
+<div class="dc-hr"> </div>
+
+
+
+ <div class="dc-prof">
+                <span class="dc-ph"><img src="assets/img/0004.webp" alt=""></span>
+                <div>
+                  <h2 class="dc-h">로제</h2>
+                  <p class="dc-sub">설단아</p>
+                  <dl class="dc-tbl">
+                    <dt>페어</dt><dd>밥버스 / 여명1팀</dd>
+                    <dt>나이</dt><dd>23세</dd>
+                    <dt>키</dt><dd>168cm</dd>
+                    <dt>좋아하는 것</dt><dd>가샤도쿠로, 술, 화투</dd>
+                    <dt>싫어하는 것</dt><dd>금주, 숙취</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="dc-note">
+[ 외형 ]<br>
+girl, smile, drunk, pastel pink hair, gradient white color hair, wavy hair, long hair, messy hair, bangs, single hair intake, ahoge, black eyes, tareme, large breasts,<br><br>
+
+[ 의상 ]<br>
+oversized black coat, white dress shirt, deep blue necktie, black pleated skirt, pantyhose, black flat shoes,</p>
+
+<div class="dc-hr"> </div>
+
+<div class="dc-prof">
+                <span class="dc-ph"><img src="assets/img/0005.webp" alt=""></span>
+                <div>
+                  <h2 class="dc-h">서지율</h2>
+                  <p class="dc-sub">운송 브로커</p>
+                  <dl class="dc-tbl">
+                    <dt>페어</dt><dd>밥버스 / 체리밤</dd>
+                    <dt>나이</dt><dd>28세</dd>
+                    <dt>키</dt><dd>182cm</dd>
+                    <dt>좋아하는 것</dt><dd>담배, 스트릿 패션</dd>
+                    <dt>싫어하는 것</dt><dd>통제, 구속, 무시</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="dc-note">
+[ 외형 ]<br>
+boy, bishounen, grin, gray silver hair, coral_inner_hair, wolf cut, asymmetrical bangs, gold eyes, tsurime, hairpin, ear piercing, ring stacking,<br><br>
+
+[ 의상 ]<br>
+chain necklace, bomber jacket, black lining, black turtleneck, jeans, sneakers,</p>
+
+<div class="dc-hr"> </div>
+
+ <div class="dc-prof">
+                <span class="dc-ph"><img src="assets/img/0006.webp" alt=""></span>
+                <div>
+                  <h2 class="dc-h">세레나 데 몬텔루체</h2>
+                  <p class="dc-sub">Little one</p>
+                  <dl class="dc-tbl">
+                    <dt>페어</dt><dd>YYG / 엔조</dd>
+                    <dt>나이</dt><dd>24세</dd>
+                    <dt>키</dt><dd>165cm</dd>
+                    <dt>좋아하는 것</dt><dd>엔조</dd>
+                    <dt>싫어하는 것</dt><dd>엔조가 자신의 곁에 없는 것</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="dc-note">
+[ 외형 ]<br>
+girl, pale skin, sliver royal-blue hair, 2::jellyfish cut::, full bangs, sliver eyes, tareme, aegyo-sal, 1.3::plump lips::, large breasts,<br><br>
+
+[ 의상 ]<br>
+white blouse, blue ribbon bow, long pleated blue skirt, white knee highs, blue loafers,</p>
+
+<div class="dc-hr"> </div>
+
+ <div class="dc-prof">
+                <span class="dc-ph"><img src="assets/img/0007.webp" alt=""></span>
+                <div>
+                  <h2 class="dc-h">리비드</h2>
+                  <p class="dc-sub">한서린</p>
+                  <dl class="dc-tbl">
+                    <dt>페어</dt><dd>THEMIS / 레비 라자루스(키퍼)</dd>
+                    <dt>나이</dt><dd>23세</dd>
+                    <dt>키</dt><dd>173cm</dd>
+                    <dt>좋아하는 것</dt><dd>그림, 담배</dd>
+                    <dt>싫어하는 것</dt><dd>무능한 것</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="dc-note">
+[ 외형 ]<br>
+girl, plump lips, pale skin, expressionless, khaki yellow hair, layered cut, medium hair, long full bangs, green eyes, tsurime, large breasts,
+<br><br>
+
+[ 의상 ]<br>
+khaki green dress shirt, untucked shirt, belt, gray waist pants, shoes,
+</p>
+
+<div class="dc-hr"> </div>
+
+ <div class="dc-prof">
+                <span class="dc-ph"><img src="assets/img/0008.webp" alt=""></span>
+                <div>
+                  <h2 class="dc-h">세트</h2>
+                  <p class="dc-sub">백시현</p>
+                  <dl class="dc-tbl">
+                    <dt>페어</dt><dd>THEMIS / 필리포 피오레(피피)</dd>
+                    <dt>나이</dt><dd>22세</dd>
+                    <dt>키</dt><dd>170cm</dd>
+                    <dt>좋아하는 것</dt><dd>사냥, 놀이</dd>
+                    <dt>싫어하는 것</dt><dd>시시한 것, 멍청한 것</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="dc-note">
+[ 외형 ]<br>
+girl, grin, light royal-blue hair, pink_inner_hair, long hair, straight hair, messy hair, high ponytail, crossed bangs, long sidelocks, blue eyes, pink slit pupils, tsurime,
+<br><br>
+
+[ 의상 ]<br>
+black military uniform, 2::black half short cape::,  black open collar, 2::simple  collar, no decor on collar, no brooch, no jewelry::, sliver buttons, sliver waist belt, black suit pants, combat shoes,
+</p>
+
+<div class="dc-hr"> </div>
+
+ <div class="dc-prof">
+                <span class="dc-ph"><img src="assets/img/0009.webp" alt=""></span>
+                <div>
+                  <h2 class="dc-h">안티테제</h2>
+                  <p class="dc-sub">키르케 갈라노스</p>
+                  <dl class="dc-tbl">
+                    <dt>페어</dt><dd>THEMIS / 자드 갈라노스(톡신)</dd>
+                    <dt>나이</dt><dd>36세</dd>
+                    <dt>키</dt><dd>175cm</dd>
+                    <dt>좋아하는 것</dt><dd>자드</dd>
+                    <dt>싫어하는 것</dt><dd>자드가 싫어하는 모든 것</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="dc-note">
+[ 외형 ]<br>
+girl, pale skin, seductive smile, dark sliver gray hair, long hair, hair between eyes, gold eyes, gentle eyes, droopy eyes, long eyelashes, medium breasts,
+<br><br>
+
+[ 의상 ]<br>
+white military uniform, 2::white half short cape::,  white open collar, 2::simple  collar, no decor on collar, no brooch, no jewelry::, gold buttons, gold waist belt, white suit pants, white combat shoes,
+</p>
+            </section>
+
+            <section class="dn-ch dc-center" data-ch="pair" data-name="페어">
+              <h2 class="dc-h">夜花</h2>
+              <p class="dc-sub">무대 뒤의 주연들</p>
+              <div class="dc-pair">
+                <div><span class="dc-ph"><img src="assets/img/0010.webp"> alt=""></span><div class="dc-pair-n">메스머<small>쿠로세 유우마</small></div></div>
+                <span class="dc-pair-x"><b>♡</b><small>통화 연결됨</small></span>
+                <div><span class="dc-ph"><img src="assets/img/0011.webp" alt=""></span><div class="dc-pair-n">베스퍼<small>서백야</small></div></div>
+                <!-- 3명 페어: 아래 두 줄의 주석 표시(<!-  -  와  -  ->)를 지우면 세 번째 사람이 생겨요
+                <span class="dc-pair-x"><b>♡</b></span>
+                <div><span class="dc-ph"><img src="" alt=""></span><div class="dc-pair-n">이름 C<small>관계나 한마디</small></div></div>
+                -->
+              </div>
+
+<div class="dc-hr"> </div>
+
+              <h2 class="dc-h">OVERDOSE</h2>
+              <p class="dc-sub">침몰하는 부패</p>
+              <div class="dc-pair">
+                <div><span class="dc-ph"><img src="assets/img/0012.webp" alt=""></span><div class="dc-pair-n">루시안 발렌타인<small></small></div></div>
+                <span class="dc-pair-x"><b>♡</b><small>통화 연결됨</small></span>
+                <div><span class="dc-ph"><img src="assets/img/0013.webp" alt=""></span><div class="dc-pair-n">서지율<small></small></div></div>
+
+                <span class="dc-pair-x"><b>♡</b></span>
+                <div><span class="dc-ph"><img src="assets/img/0014.webp"> alt=""></span><div class="dc-pair-n">한태오<small></small></div></div>
+
+              </div>
+<div class="dc-hr"> </div>
+
+<h2 class="dc-h">誘鯉</h2>
+              <p class="dc-sub">미궁 속 손아귀</p>
+              <div class="dc-pair">
+                <div><span class="dc-ph"><img src="assets/img/0015.webp"> alt=""></span><div class="dc-pair-n">엔조<small>Enzo</small></div></div>
+                <span class="dc-pair-x"><b>♡</b><small>삼켜지는 중</small></span>
+                <div><span class="dc-ph"><img src="assets/img/0016.webp"> alt=""></span><div class="dc-pair-n">세레나 데 몬텔루체<small>Serena de Monteluce</small></div></div>
+
+</div>
+
+<div class="dc-hr"> </div>
+
+<h2 class="dc-h">Syzygy</h2>
+              <p class="dc-sub">천체의 찰나</p>
+              <div class="dc-pair">
+                <div><span class="dc-ph"><img src="assets/img/0017.webp" alt=""></span><div class="dc-pair-n">키퍼<small>레비 미하일로비치 라자루스</small></div></div>
+                <span class="dc-pair-x"><b>♡</b><small>숨을 맞추는 중</small></span>
+                <div><span class="dc-ph"><img src="assets/img/0018.webp"> alt=""></span><div class="dc-pair-n">리비드<small>한서린</small></div></div>
+
+</div>
+
+<div class="dc-hr"> </div>
+
+<h2 class="dc-h">Dyad</h2>
+              <p class="dc-sub">뒤얽힌 의지</p>
+              <div class="dc-pair">
+                <div><span class="dc-ph"><img src="assets/img/0019.webp"> alt=""></span><div class="dc-pair-n">피피<small>필리포 제나로 피오레</small></div></div>
+                <span class="dc-pair-x"><b>♡</b><small>분리불안 교육 중</small></span>
+                <div><span class="dc-ph"><img src="assets/img/0020.webp"> alt=""></span><div class="dc-pair-n">세트<small>백시현</small></div></div>
+
+</div>
+
+<div class="dc-hr"> </div>
+
+<h2 class="dc-h">Εγώ</h2>
+              <p class="dc-sub">존재의 동화</p>
+              <div class="dc-pair">
+                <div><span class="dc-ph"><img src="assets/img/0021.webp" alt=""></span><div class="dc-pair-n">톡신<small>자드 갈라노스</small></div></div>
+                <span class="dc-pair-x"><b>♡</b><small>의식 융합 중</small></span>
+                <div><span class="dc-ph"><img src="assets/img/0022.webp"> alt=""></span><div class="dc-pair-n">안티테제<small>키르케 갈라노스</small></div></div>
+
+            </section>
+
+            <section class="dn-ch" data-ch="gallery" data-name="갤러리">
+              <h2 class="dc-h">갤러리</h2>
+              <p class="dc-sub">우리의 기억과 남겨진 모든 이야기들</p>
+              <div class="dc-gal">
+                <figure><span class="dc-ph"><img src="assets/img/0023.webp" alt=""></span><figcaption>DSC_0001</figcaption></figure>
+                <figure><span class="dc-ph"><img src="assets/img/0024.webp" alt=""></span><figcaption>DSC_0002</figcaption></figure>
+                <figure><span class="dc-ph"><img src="assets/img/0025.webp" alt=""></span><figcaption>DSC_0003</figcaption></figure>
+                <figure><span class="dc-ph"><img src="assets/img/0026.webp" alt=""></span><figcaption>DSC_0004</figcaption></figure>
+                <figure><span class="dc-ph"><img src="assets/img/0027.webp" alt=""></span><figcaption>DSC_0005</figcaption></figure>
+                <figure><span class="dc-ph"><img src="assets/img/0028.webp" alt=""></span><figcaption>DSC_0006</figcaption></figure>
+                <figure><span class="dc-ph"><img src="" alt=""></span><figcaption>DSC_0007</figcaption></figure>
+                <figure><span class="dc-ph"><img src="" alt=""></span><figcaption>DSC_0008</figcaption></figure>
+              </div>
+            </section>
+
+            <section class="dn-ch" data-ch="dday" data-name="디데이">
+              <h2 class="dc-h">디데이</h2>
+              <p class="dc-sub">우리가 사랑한 모든 시간이 영원이 되어.</p>
+              <!-- data-date="날짜" · data-mode="since"(지난 날) 또는 "until"(다가오는 날) -->
+              <!-- 카드 사진: <img src=""> 따옴표 안에 사진 주소 -->
+              <ul class="dc-dd">
+                
+<li data-date="2026-09-21" data-mode="since"><img src="assets/img/0029.webp" alt=""><strong>夜花</strong><b></b><span>메스머 X 베스퍼</span></li>
+                
+<li data-date="2026-10-06" data-mode="since"><img src="assets/img/0030.webp" alt=""><strong>OVERDOSE</strong><b></b><span>루시안 X 서지율 X 한태오</span></li>
+                
+<li data-date="2026-10-20" data-mode="since"><img src="assets/img/0031.webp" alt=""><strong>誘鯉</strong><b></b><span>엔조 X 세레나</span></li>
+
+<li data-date="2026-10-21" data-mode="since"><img src="assets/img/0032.webp" alt=""><strong>Syzygy</strong><b></b><span>키퍼 X 리비드</span></li>
+
+<li data-date="2026-10-23" data-mode="since"><img src="assets/img/0033.webp" alt=""><strong>Dyad</strong><b></b><span>피피 X 세트</span></li>
+
+<li data-date="2026-10-26" data-mode="since"><img src="assets/img/0034.webp" alt=""><strong>Εγώ</strong><b></b><span>톡신 X 안티테제</span></li>
+
+              </ul>
+            </section>
+
+            <section class="dn-ch" data-ch="playlist" data-name="플레이리스트">
+              <h2 class="dc-h">플레이리스트</h2>
+              <p class="dc-sub">이 홈에 어울리는 노래들이에요.</p>
+              <div class="dc-now">
+                <span class="dc-ph"><img src="https://poclanos.com/drmvsn/wp-content/uploads/2022/03/Moodswing_cover.jpg" alt=""></span>
+                <div style="flex:1"><b>Moodswing</b><small>ALEPH</small><span class="prog"></span></div>
+              </div>
+              <ol class="dc-list">
+                <li><span>Overdose <small>· なとり</small></span><em>3:13</em></li>
+                <li><span>DEMON'S SHOT <small>· Aiobahn +81</small></span><em>4:21</em></li>
+                <li><span>Absinthe <small>· attwn_park</small></span><em>3:22</em></li>
+                <li><span>Unknown Mother-Goose <small>· wowaka</small></span><em>2:52</em></li>
+              </ol>
+            </section>
+
+            <section class="dn-ch" data-ch="notice" data-name="공지">
+              <h2 class="dc-h">공지</h2>
+              <p class="dc-sub">들어오기 전에 한 번 읽어 주세요.</p>
+              <!-- 공지 하나 = <li> 하나. 맨 위 고정 공지는 class="pin" -->
+              <ul class="dc-nt">
+                <li class="pin"><div><em>고정</em><strong>소개</strong></div><p>성인(20↑) | 여성 | ARCH(@Cookie_B_A) | 종앵계(@Cookie_M_V)</p><time>2026.10.29</time></li>
+                <li><div><strong>성향</strong></div><p>
+
+✦ ARCH - 바이브 cbc ONLY <br> 
+✦ 밥버스 / YYG / THEMIS - OPEN<br>
+✦ ONLY 성향 유입까지 배려 가능하나, 1T1D는 불가합니다. </p><time>2026.10.29</time></li>
+
+                <li><div><strong>NG</strong></div><p>
+✦ 제 CP 리버스 하지 말아주세요···.<br>
+✦ 제 타장르 계정 언급하지 말아주세요.<br>
+✦ 의미 없는 저격/분쟁트·너무 잦은 욕설/우울트<br>
+✦ 계정주 남성/미성년자(제 계정은 유해합니다.)
+ </p><time>2026.10.29</time></li>
+
+ <li><div><strong>배려리스트</strong></div><p>
+✦ ARCH - 샤드, 휴고<br>
+✦ YYG - 나초<br>
+✦ 서울에 용이 너무 많아 - 백려
+ </p><time>2026.10.29</time></li>
+
+              </ul>
+            </section>
+
+            <section class="dn-ch" data-ch="guestbook" data-name="방명록">
+              <h2 class="dc-h">방명록</h2>
+              <p class="dc-sub">다녀간 흔적을 남겨 주세요.</p>
+              <div id="gb"></div>
+            </section>
+
+            <section class="dn-ch" data-ch="banner" data-name="배너">
+              <h2 class="dc-h">배너</h2>
+              <p class="dc-sub">놀러 갈 수 있는 이웃 홈이에요.</p>
+              <div id="bn"></div>
+            </section>
+
+            <section class="dn-ch" data-ch="end" data-name="끝인사">
+              <div class="dc-end">
+                <big>통화가 종료되었습니다</big>
+                <time class="dc-dur">00:00:00</time>
+              </div>
+              <div class="dc-credit">
+                <div><small>🍪 - ARCH</small>@Cookie_B_A</div>
+                <div><small>🍪 - R18</small>@Cookie_A_B</div>
+                <div><small>🍪 - 종앵계</small>@Cookie_M_V</div>
+              </div>
+              <div class="dc-links">
+                <a href="https://violet-7f00ff.github.io" target="_blank" rel="noopener">홈페이지 - 🍪</a>
+                <a href="https://mesmer-vesper.tistory.com/" target="_blank" rel="noopener">Tistory - 夜花</a>
+                <a href="https://overdose-absinthe.tistory.com/" target="_blank" rel="noopener">Tistory - OVERDOSE</a>
+              </div>
+            </section>
+
+<section class="dn-ch" data-ch="secret" data-name="행운의 편지">
+  <div class="dc-end">
+    <big>행운의 편지🍀</big>
+    <p class="dc-sub" style="margin:4px 0 18px">To. 하트 키링을 눌러 본 당신에게</p>
+  </div>
+  <p class="dc-note" style="white-space:pre-line;line-height:2">이 편지는 해 질 녘, 어느 낡은 주파수에서 처음 시작되어 하트 키링을 몰래 눌러 본 사람에게만 전해지고 있습니다.
+
+이 편지를 발견한 당신에게는 앞으로 7일 동안 작은 행운이 찾아옵니다. 듣고 싶던 노래가 우연히 흘러나오고, 기다리던 답장이 생각보다 빨리 도착하고, 문득 올려다본 하늘에는 초승달이 떠 있을 거예요.
+
+원래 행운의 편지는 7명에게 보내야 한다지만, 이 편지는 그런 거 없습니다.
+대신 방명록에 한마디만 남겨 주세요. 그러면 행운이 두 배가 됩니다. (아마도)
+
+잡음 너머에서도, 이 주파수는 언제나 당신 쪽으로 맞춰져 있어요.</p>
+  <p class="dc-p" style="text-align:right;margin-top:14px;color:#ffb6dd">From. 🍪</p>
+  <div class="dc-links"><button type="button" data-go="guestbook">방명록에 한마디 남기러 가기</button></div>
+</section>
+
+          </div>
+          <div class="pp-zap"></div>
+        </div>
+      </div>
+      <div class="pp-side">
+        <button type="button" class="pp-ctl" data-act="prev">◀ 이전</button>
+        <button type="button" class="pp-ctl" data-act="next">다음 ▶</button>
+        <span class="grill" style="height:28px;width:42px"></span>
+        <button type="button" class="pp-ctl pp-ctl--end" data-act="close">종료</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.querySelector('.dn');
+  if(!root) return;
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SW=760, SH=910;
+  function $(s){return root.querySelector(s);}
+  function $$(s){return [].slice.call(root.querySelectorAll(s));}
+
+  /* 아주 옅은 그레인 */
+  var cv=document.createElement('canvas'); cv.width=cv.height=120;
+  var cx=cv.getContext('2d'), d=cx.createImageData(120,120);
+  for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}
+  cx.putImageData(d,0,0); root.style.setProperty('--grain','url('+cv.toDataURL()+')');
+
+  /* 후광 별 친구 그림 */
+  var buddy='<svg viewBox="0 0 60 60"><ellipse cx="30" cy="7" rx="13" ry="4" fill="none" stroke="#fff2fa" stroke-width="2.5"/>'+
+    '<path d="M14 30c-8-6-10-10-6-12s8 2 10 6M46 30c8-6 10-10 6-12s-8 2-10 6" fill="#fff" stroke="#2d3080" stroke-width="2"/>'+
+    '<path d="M30 14c3 0 4 7 6 9 3 1 10 1 11 4s-5 6-7 8c0 3 2 10-1 12s-7-3-9-4c-2 1-6 6-9 4s-1-9-1-12c-2-2-8-5-7-8s8-3 11-4c2-2 3-9 6-9Z" fill="#ffe3f2" stroke="#2d3080" stroke-width="2.4" stroke-linejoin="round"/>'+
+    '<circle cx="25.5" cy="31" r="2" fill="#2d3080"/><circle cx="34.5" cy="31" r="2" fill="#2d3080"/>'+
+    '<ellipse cx="22" cy="36" rx="2.6" ry="1.5" fill="#ff9fd0"/><ellipse cx="38" cy="36" rx="2.6" ry="1.5" fill="#ff9fd0"/>'+
+    '<path d="M28 36q2 2 4 0" fill="none" stroke="#2d3080" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  $$('.ob-buddy').forEach(function(b,i){b.innerHTML=buddy;b.style.transform='rotate('+(i%2?8:-8)+'deg)';});
+
+  /* 키패드 숫자 */
+  var KL=[['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['9'],['*'],['0'],['#']];
+  $$('.keys').forEach(function(k){ if(k.children.length) return;
+    KL.forEach(function(c){var i=document.createElement('i');i.textContent=c[0];if(c[0]==='*')i.className='ast';if(c[1]){var sm=document.createElement('small');sm.textContent=c[1];i.appendChild(sm);}k.appendChild(i);}); });
+  var TILT=[-.6,.5,-.4,.7,-.5,.4,-.7,.6,-.3,.5,0];
+  $$('.dv').forEach(function(dv,n){
+    var body=dv.querySelector('.dv-body'); if(!body) return;
+    var side=document.createElement('span'); side.className='dv-side';
+    side.style.borderRadius=getComputedStyle(body).borderRadius; dv.insertBefore(side,body);
+    var gl=document.createElement('span'); gl.className='dv-gl'; body.appendChild(gl);
+    var w=body.offsetWidth,h=body.offsetHeight;
+    for(var j=0;j<3;j++){var sc=document.createElement('span');sc.className='dv-sc';
+      var r=Math.sin(n*12.9+j*7.3)*.5+.5, q=Math.cos(n*4.1+j*3.7)*.5+.5;
+      sc.style.left=(12+r*(w-40))+'px'; sc.style.top=(h*.55+q*(h*.38))+'px'; sc.style.width=(6+j*4)+'px';
+      sc.style.transform='rotate('+(-30+r*60)+'deg)'; body.appendChild(sc);}
+    dv.style.setProperty('--tilt',(TILT[n]||0)+'deg');
+  });
+
+  /* 디데이 계산 */
+  function dday(el){
+    var p=(el.dataset.date||'').split('-'); if(p.length<3) return null;
+    var t=new Date(+p[0],+p[1]-1,+p[2]), n=new Date(); n=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+    var d=Math.round((n-t)/864e5);
+    if(el.dataset.mode==='until'){ d=-d; return {big:d===0?'D-DAY':(d>0?'D-'+d:'D+'+(-d)),cap:d>0?d+'일 남았어요':'오늘이에요'}; }
+    return {big:'D+'+(d+1),cap:(d+1)+'일째'};
+  }
+  var ddl=$$('.dc-dd li');
+  ddl.forEach(function(li){var r=dday(li);if(r) li.querySelector('b').innerHTML=r.big+'<small>'+r.cap+'</small>';});
+  if(ddl[0]){var r0=dday(ddl[0]); if(r0){$('.dd-big').textContent=r0.big; $('.dd-cap').textContent=ddl[0].querySelector('strong').textContent;}}
+
+  /* 이름표 */
+  var flt=document.createElement('div'); flt.className='dv-float'; flt.innerHTML='<b></b>'; $('.dn-stage').appendChild(flt);
+  function showLab(dv){var l=dv.querySelector('.dv-lab b'); if(!l) return; flt.firstChild.textContent=l.textContent;
+    flt.style.left=(dv.offsetLeft+dv.offsetWidth/2)+'px'; flt.style.top=(dv.offsetTop-8)+'px'; flt.classList.add('on');}
+  function hideLab(){flt.classList.remove('on');}
+  $$('.dv').forEach(function(dv){dv.addEventListener('mouseenter',function(){showLab(dv);});dv.addEventListener('mouseleave',hideLab);
+    dv.addEventListener('focus',function(){showLab(dv);});dv.addEventListener('blur',hideLab);});
+
+  /* 별 */
+  var sky=$('.dn-sky'), stars=[];
+  for(var s=0;s<40;s++){var st=document.createElement('i');st.style.left=(Math.random()*100)+'%';st.style.top=(Math.random()*100)+'%';sky.appendChild(st);stars.push(st);}
+  if(!reduce) setInterval(function(){stars[Math.random()*stars.length|0].classList.toggle('dim');},300);
+
+  /* 화면 높이 (러브인포에서 100vh = 실제 화면 높이) */
+  var probe=document.createElement('div');
+  probe.style.cssText='position:absolute;left:0;top:0;width:1px;height:100vh;visibility:hidden;pointer-events:none';
+  root.appendChild(probe);
+  function viewH(){return Math.max(440,Math.min(window.innerHeight||800,1600));}
+
+  var wrap=$('.dn-wrap'), stage=$('.dn-stage'), lastK='';
+  function fit(){
+    var w=root.clientWidth, vh=viewH(), k=w+'x'+vh; if(k===lastK) return; lastK=k;
+    var s=Math.min(w/SW,(vh-40)/SH,1.25);
+    wrap.style.width=Math.round(SW*s)+'px'; wrap.style.height=Math.round(SH*s)+'px';
+    stage.style.transform='scale('+s+')';
+    if(!pp.hidden) size();
+  }
+
+  /* 기기들이 차례로 켜지기 */
+  $$('.dv').forEach(function(t,i){setTimeout(function(){t.classList.add('is-on');},reduce?0:150+i*90);});
+
+  /* 가운데 큰 기기 */
+  var pp=$('.pp'), set=$('.pp-set'), sbox=$('.pp-scr'), scr=$('.pp-screen'), scroll=$('.pp-scroll'), nameEl=$('.pp-name'),
+      clk=$('.pp-clock'), dur=$('.dc-dur'), endBtn=set.querySelector('[data-act="close"]');
+  var secs={}; $$('.dn-ch').forEach(function(x){secs[x.dataset.ch]=x;});
+  var order=['onair','notice','profile','pair','gallery','dday','playlist','guestbook','banner','end'];
+  var cur=null, lastDv=null, tm=0, t0=Date.now();
+
+  function ck(){var n=new Date(),h=n.getHours(),m=n.getMinutes();clk.textContent=(h<12?'오전 ':'오후 ')+(h%12||12)+':'+('0'+m).slice(-2);
+    var sec=Math.floor((Date.now()-t0)/1000);dur.textContent=('0'+Math.floor(sec/3600)).slice(-2)+':'+('0'+Math.floor(sec/60)%60).slice(-2)+':'+('0'+sec%60).slice(-2);}
+  ck(); setInterval(ck,1000);
+
+  function size(){
+    var rw=root.clientWidth, rh=root.clientHeight, narrow=rw<=620;
+    set.classList.toggle('is-narrow',narrow);
+    var ratio=narrow?4/3:16/10, availW=Math.min(rw*0.92,900), availH=rh-50, sw, sh, fw;
+    if(narrow){
+      sw=availW-28; sh=sw/ratio;
+      if(sh+30+52>availH){sh=availH-82; sw=sh*ratio;}
+      fw=sw+28+5;
+    }else{
+      sw=availW-40-36-168; sh=sw/ratio;
+      if(sh+44>availH){sh=availH-44; sw=sh*ratio;}
+      fw=sw+40+36+168+5;
+    }
+    sbox.style.width=Math.round(sw)+'px'; sbox.style.height=Math.round(sh)+'px';
+    set.style.width=Math.round(fw)+'px';
+    set.style.top=Math.max(16,Math.round((rh-set.offsetHeight)/2))+'px';
+  }
+  function hideAll(){for(var k in secs) secs[k].style.display='none';}
+  function show(ch){hideAll();secs[ch].style.display='block';cur=ch;scroll.scrollTop=0;nameEl.textContent=secs[ch].dataset.name;fixPair();}
+  function fixPair(){$$('.dc-pair').forEach(function(pr){var d=pr.querySelector(':scope > div'),ph=d&&d.querySelector('.dc-ph');if(ph&&ph.offsetHeight)pr.style.setProperty('--nh',(d.offsetHeight-ph.offsetHeight)+'px');});}
+  window.addEventListener('resize',fixPair);
+  function open(ch,from){
+    if(!secs[ch]) return;
+    clearTimeout(tm); if(from) lastDv=from;
+    hideAll(); nameEl.textContent=secs[ch].dataset.name; pp.hidden=false; size();
+    pp.classList.add('is-open');
+    try{endBtn.focus({preventScroll:true});}catch(e){}
+    tm=setTimeout(function(){show(ch);},reduce?0:400);
+  }
+  function close(){
+    clearTimeout(tm); hideAll(); cur=null;
+    pp.classList.remove('is-open');
+    tm=setTimeout(function(){pp.hidden=true;},320);
+    if(lastDv){try{lastDv.focus({preventScroll:true});}catch(e){}}
+  }
+  function zap(ch){
+    if(!secs[ch]||ch===cur) return;
+    scr.classList.add('is-zap'); hideAll();
+    setTimeout(function(){show(ch);scr.classList.remove('is-zap');},reduce?0:160);
+  }
+  function step(n){var i=order.indexOf(cur);i=i<0?0:(i+n+order.length)%order.length;zap(order[i]);}
+
+  fit();
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  window.addEventListener('resize',fit);
+
+  root.addEventListener('click',function(e){
+    var t=e.target.closest('[data-act],[data-go],.dv'); if(!t||!root.contains(t)) return;
+    if(t.classList.contains('dv')){open(t.dataset.ch,t);return;}
+    if(t.dataset.go){ if(pp.hidden) open(t.dataset.go); else zap(t.dataset.go); return; }
+    var a=t.dataset.act;
+    if(a==='close') close(); else if(a==='next') step(1); else if(a==='prev') step(-1);
+  });
+  root.addEventListener('keydown',function(e){
+    if(pp.hidden) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  });
+})();
+</script>
+<template id="gb-tpl"><div class="sm">
+  <div class="sm-h">{{who}} {{secret}}<span class="sm-dt">{{date}}</span></div>
+  <div class="sm-b">{{text}}</div>
+  {{#reply}}<div class="sm-r"><div class="sm-rh">{{owner}}</div><div class="sm-rb">{{reply}}</div></div>{{/reply}}
+  <div class="sm-t">{{tools}}</div>
+</div></template>
+<template id="bn-tpl"><a class="pg" href="{{url}}">
+  <span class="pg-scr">{{#img}}<img src="{{img}}" alt="{{title}}">{{/img}}{{^img}}<span class="pg-tx">{{title}}</span>{{/img}}</span>
+  <span class="pg-bt"><span class="pg-h">{{#handle}}@{{handle}}{{/handle}}{{^handle}}{{title}}{{/handle}}</span>{{#mut}}<span class="pg-m">♥</span>{{/mut}}<span class="pg-n">No.{{n}}</span></span>
+</a></template>
+<script src="assets/config.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
