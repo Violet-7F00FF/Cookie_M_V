@@ -31,4 +31,3 @@ body{margin:0;min-height:100%;background:transparent}
 @media (max-width:700px){.dn{margin:0;border-radius:0}}
 
 /* ── 가볍게: 기기마다 한 번 그려 두고 재사용 ── */
-.dv{will-change:transform}

@@ -1184,7 +1184,7 @@ white military uniform, 2::white half short cape::,  white open collar, 2::simpl
     var w=root.clientWidth, vh=viewH(), k=w+'x'+vh; if(k===lastK) return; lastK=k;
     var s=Math.min(w/SW,(vh-40)/SH,1.25);
     wrap.style.width=Math.round(SW*s)+'px'; wrap.style.height=Math.round(SH*s)+'px';
-    stage.style.transform='scale('+s+')';
+    stage.style.zoom=s;
     if(!pp.hidden) size();
   }
 
