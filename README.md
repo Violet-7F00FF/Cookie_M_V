@@ -39,3 +39,9 @@ Supabase **Table Editor → guestbook** 에서 해요.
 
 ## 4. 글 · 사진 고치기
 `index.html` 에서 고치고 싶은 글자를 찾아(Ctrl+F) 바꾸면 돼요. 새 사진은 `assets/img/` 에 올리고 `<img src="assets/img/파일이름">` 으로 쓰면 돼요.
+
+## 글·사진 고치기 (관리자 페이지)
+
+`https://violet-7f00ff.github.io/Cookie_M_V/admin/` 에서 VIOLET OS 관리자와 똑같이 로그인하면 돼요.
+공지·프로필·페어·갤러리·디데이·플레이리스트·이웃 배너·끝인사·행운의 편지·기기 화면 사진을 고칠 수 있어요.
+저장하면 `data/*.json` 이 바뀌고, 1~5분 뒤 사이트에 반영돼요. 올린 사진은 `assets/uploads/` 에 들어가요.

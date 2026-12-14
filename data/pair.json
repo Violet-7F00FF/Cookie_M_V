@@ -1,0 +1,111 @@
+{
+  "groups": [
+    {
+      "title": "夜花",
+      "sub": "무대 뒤의 주연들",
+      "link": "통화 연결됨",
+      "members": [
+        {
+          "photo": "assets/img/0010.webp",
+          "name": "메스머",
+          "sub": "쿠로세 유우마"
+        },
+        {
+          "photo": "assets/img/0011.webp",
+          "name": "베스퍼",
+          "sub": "서백야"
+        }
+      ]
+    },
+    {
+      "title": "OVERDOSE",
+      "sub": "침몰하는 부패",
+      "link": "통화 연결됨",
+      "members": [
+        {
+          "photo": "assets/img/0012.webp",
+          "name": "루시안 발렌타인",
+          "sub": ""
+        },
+        {
+          "photo": "assets/img/0013.webp",
+          "name": "서지율",
+          "sub": ""
+        },
+        {
+          "photo": "assets/img/0014.webp",
+          "name": "한태오",
+          "sub": ""
+        }
+      ]
+    },
+    {
+      "title": "誘鯉",
+      "sub": "미궁 속 손아귀",
+      "link": "삼켜지는 중",
+      "members": [
+        {
+          "photo": "assets/img/0015.webp",
+          "name": "엔조",
+          "sub": "Enzo"
+        },
+        {
+          "photo": "assets/img/0016.webp",
+          "name": "세레나 데 몬텔루체",
+          "sub": "Serena de Monteluce"
+        }
+      ]
+    },
+    {
+      "title": "Syzygy",
+      "sub": "천체의 찰나",
+      "link": "숨을 맞추는 중",
+      "members": [
+        {
+          "photo": "assets/img/0017.webp",
+          "name": "키퍼",
+          "sub": "레비 미하일로비치 라자루스"
+        },
+        {
+          "photo": "assets/img/0018.webp",
+          "name": "리비드",
+          "sub": "한서린"
+        }
+      ]
+    },
+    {
+      "title": "Dyad",
+      "sub": "뒤얽힌 의지",
+      "link": "분리불안 교육 중",
+      "members": [
+        {
+          "photo": "assets/img/0019.webp",
+          "name": "피피",
+          "sub": "필리포 제나로 피오레"
+        },
+        {
+          "photo": "assets/img/0020.webp",
+          "name": "세트",
+          "sub": "백시현"
+        }
+      ]
+    },
+    {
+      "title": "Εγώ",
+      "sub": "존재의 동화",
+      "link": "의식 융합 중",
+      "members": [
+        {
+          "photo": "assets/img/0021.webp",
+          "name": "톡신",
+          "sub": "자드 갈라노스"
+        },
+        {
+          "photo": "assets/img/0022.webp",
+          "name": "안티테제",
+          "sub": "키르케 갈라노스"
+        }
+      ]
+    }
+  ]
+}

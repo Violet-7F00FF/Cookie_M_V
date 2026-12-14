@@ -19,8 +19,8 @@
 <!-- ═══════════════════════════════════════════════
      DUSK FREQUENCY — VIOLET 홈
      · 기기 화면 사진: 각 기기 안 <img src=""> 에 사진 주소 (비우면 기본 화면)
-     · 채널 내용: 아래 <section class="dn-ch"> 안 글을 고치면 돼요
-     · 방명록 · 배너 설정은 config.js 에서
+     · 글·사진 고치기: 사이트주소/admin 관리자 페이지에서 (data/*.json 에 저장돼요)
+     · 방명록 설정은 config.js 에서
      · 오른쪽 아래 하트 키링은 숨은 채널이에요
 ═══════════════════════════════════════════════ -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
@@ -710,387 +710,26 @@
           <div class="pp-bar"><span class="ui-sig"><i></i><i></i><i></i></span><span class="pp-name">처음 화면</span><span class="pp-r"><span class="pp-clock">--:--</span><span class="ui-bat"></span></span></div>
           <div class="pp-scroll">
 
-            <section class="dn-ch" data-ch="onair" data-name="처음 화면">
-              <h2 class="dc-h">🍪의 주파수</h2>
-              <p class="dc-sub">🍪의 맛있는 쿠키 가게</p>
-              <p class="dc-p">쌓여 있는 기기를 하나씩 켜 보면 저마다 다른 이야기가 나와요. 아래에서 바로 골라도 돼요.</p>
-              <ul class="dc-menu">
-                <li><button type="button" data-go="notice"><i>!</i><span>공지</span></button></li>
-                <li><button type="button" data-go="profile"><i>✦</i><span>프로필</span></button></li>
-                <li><button type="button" data-go="pair"><i>♡</i><span>페어</span></button></li>
-                <li><button type="button" data-go="gallery"><i>◎</i><span>갤러리</span></button></li>
-                <li><button type="button" data-go="dday"><i>▦</i><span>디데이</span></button></li>
-                <li><button type="button" data-go="playlist"><i>♪</i><span>플레이리스트</span></button></li>
-                <li><button type="button" data-go="guestbook"><i>✉</i><span>방명록</span></button></li>
-                <li><button type="button" data-go="banner"><i>★</i><span>배너</span></button></li>
-                <li><button type="button" data-go="end"><i>☾</i><span>끝인사</span></button></li>
-              </ul>
-            </section>
-
-            <section class="dn-ch" data-ch="profile" data-name="프로필">
-              <div class="dc-prof">
-                <span class="dc-ph"><img src="assets/img/0003.webp"> alt=""></span>
-                <div>
-                  <h2 class="dc-h">베스퍼</h2>
-                  <p class="dc-sub">서백야</p>
-                  <dl class="dc-tbl">
-                    <dt>페어</dt><dd>밥버스 / 메스머</dd>
-                    <dt>나이</dt><dd>24세</dd>
-                    <dt>키</dt><dd>178cm</dd>
-                    <dt>좋아하는 것</dt><dd>고요, 그림자, 밤하늘</dd>
-                    <dt>싫어하는 것</dt><dd>간섭, 숨기는 것</dd>
-                  </dl>
-                </div>
-              </div>
-              <p class="dc-note">
-[ 외형 ]<br>
-1 boy, pale skin, pale gray lips, expressionless, slender, gray beige hair, low-braided long ponytail, hair over left eye, long sidelocks, dark green blue eyes, droopy eyes, pearl purple eyeshadow, mole under right eye, red tassel piercing,<br><br>
-
-[ 의상 ]<br>
-black coat on shoulders, dark green blue lining, black dress shirt, black pants, black formal shoes,</p>
-
-<div class="dc-hr"> </div>
-
-
-
- <div class="dc-prof">
-                <span class="dc-ph"><img src="assets/img/0004.webp" alt=""></span>
-                <div>
-                  <h2 class="dc-h">로제</h2>
-                  <p class="dc-sub">설단아</p>
-                  <dl class="dc-tbl">
-                    <dt>페어</dt><dd>밥버스 / 여명1팀</dd>
-                    <dt>나이</dt><dd>23세</dd>
-                    <dt>키</dt><dd>168cm</dd>
-                    <dt>좋아하는 것</dt><dd>가샤도쿠로, 술, 화투</dd>
-                    <dt>싫어하는 것</dt><dd>금주, 숙취</dd>
-                  </dl>
-                </div>
-              </div>
-              <p class="dc-note">
-[ 외형 ]<br>
-girl, smile, drunk, pastel pink hair, gradient white color hair, wavy hair, long hair, messy hair, bangs, single hair intake, ahoge, black eyes, tareme, large breasts,<br><br>
-
-[ 의상 ]<br>
-oversized black coat, white dress shirt, deep blue necktie, black pleated skirt, pantyhose, black flat shoes,</p>
-
-<div class="dc-hr"> </div>
-
-<div class="dc-prof">
-                <span class="dc-ph"><img src="assets/img/0005.webp" alt=""></span>
-                <div>
-                  <h2 class="dc-h">서지율</h2>
-                  <p class="dc-sub">운송 브로커</p>
-                  <dl class="dc-tbl">
-                    <dt>페어</dt><dd>밥버스 / 체리밤</dd>
-                    <dt>나이</dt><dd>28세</dd>
-                    <dt>키</dt><dd>182cm</dd>
-                    <dt>좋아하는 것</dt><dd>담배, 스트릿 패션</dd>
-                    <dt>싫어하는 것</dt><dd>통제, 구속, 무시</dd>
-                  </dl>
-                </div>
-              </div>
-              <p class="dc-note">
-[ 외형 ]<br>
-boy, bishounen, grin, gray silver hair, coral_inner_hair, wolf cut, asymmetrical bangs, gold eyes, tsurime, hairpin, ear piercing, ring stacking,<br><br>
-
-[ 의상 ]<br>
-chain necklace, bomber jacket, black lining, black turtleneck, jeans, sneakers,</p>
-
-<div class="dc-hr"> </div>
-
- <div class="dc-prof">
-                <span class="dc-ph"><img src="assets/img/0006.webp" alt=""></span>
-                <div>
-                  <h2 class="dc-h">세레나 데 몬텔루체</h2>
-                  <p class="dc-sub">Little one</p>
-                  <dl class="dc-tbl">
-                    <dt>페어</dt><dd>YYG / 엔조</dd>
-                    <dt>나이</dt><dd>24세</dd>
-                    <dt>키</dt><dd>165cm</dd>
-                    <dt>좋아하는 것</dt><dd>엔조</dd>
-                    <dt>싫어하는 것</dt><dd>엔조가 자신의 곁에 없는 것</dd>
-                  </dl>
-                </div>
-              </div>
-              <p class="dc-note">
-[ 외형 ]<br>
-girl, pale skin, sliver royal-blue hair, 2::jellyfish cut::, full bangs, sliver eyes, tareme, aegyo-sal, 1.3::plump lips::, large breasts,<br><br>
-
-[ 의상 ]<br>
-white blouse, blue ribbon bow, long pleated blue skirt, white knee highs, blue loafers,</p>
-
-<div class="dc-hr"> </div>
-
- <div class="dc-prof">
-                <span class="dc-ph"><img src="assets/img/0007.webp" alt=""></span>
-                <div>
-                  <h2 class="dc-h">리비드</h2>
-                  <p class="dc-sub">한서린</p>
-                  <dl class="dc-tbl">
-                    <dt>페어</dt><dd>THEMIS / 레비 라자루스(키퍼)</dd>
-                    <dt>나이</dt><dd>23세</dd>
-                    <dt>키</dt><dd>173cm</dd>
-                    <dt>좋아하는 것</dt><dd>그림, 담배</dd>
-                    <dt>싫어하는 것</dt><dd>무능한 것</dd>
-                  </dl>
-                </div>
-              </div>
-              <p class="dc-note">
-[ 외형 ]<br>
-girl, plump lips, pale skin, expressionless, khaki yellow hair, layered cut, medium hair, long full bangs, green eyes, tsurime, large breasts,
-<br><br>
-
-[ 의상 ]<br>
-khaki green dress shirt, untucked shirt, belt, gray waist pants, shoes,
-</p>
-
-<div class="dc-hr"> </div>
-
- <div class="dc-prof">
-                <span class="dc-ph"><img src="assets/img/0008.webp" alt=""></span>
-                <div>
-                  <h2 class="dc-h">세트</h2>
-                  <p class="dc-sub">백시현</p>
-                  <dl class="dc-tbl">
-                    <dt>페어</dt><dd>THEMIS / 필리포 피오레(피피)</dd>
-                    <dt>나이</dt><dd>22세</dd>
-                    <dt>키</dt><dd>170cm</dd>
-                    <dt>좋아하는 것</dt><dd>사냥, 놀이</dd>
-                    <dt>싫어하는 것</dt><dd>시시한 것, 멍청한 것</dd>
-                  </dl>
-                </div>
-              </div>
-              <p class="dc-note">
-[ 외형 ]<br>
-girl, grin, light royal-blue hair, pink_inner_hair, long hair, straight hair, messy hair, high ponytail, crossed bangs, long sidelocks, blue eyes, pink slit pupils, tsurime,
-<br><br>
-
-[ 의상 ]<br>
-black military uniform, 2::black half short cape::,  black open collar, 2::simple  collar, no decor on collar, no brooch, no jewelry::, sliver buttons, sliver waist belt, black suit pants, combat shoes,
-</p>
-
-<div class="dc-hr"> </div>
-
- <div class="dc-prof">
-                <span class="dc-ph"><img src="assets/img/0009.webp" alt=""></span>
-                <div>
-                  <h2 class="dc-h">안티테제</h2>
-                  <p class="dc-sub">키르케 갈라노스</p>
-                  <dl class="dc-tbl">
-                    <dt>페어</dt><dd>THEMIS / 자드 갈라노스(톡신)</dd>
-                    <dt>나이</dt><dd>36세</dd>
-                    <dt>키</dt><dd>175cm</dd>
-                    <dt>좋아하는 것</dt><dd>자드</dd>
-                    <dt>싫어하는 것</dt><dd>자드가 싫어하는 모든 것</dd>
-                  </dl>
-                </div>
-              </div>
-              <p class="dc-note">
-[ 외형 ]<br>
-girl, pale skin, seductive smile, dark sliver gray hair, long hair, hair between eyes, gold eyes, gentle eyes, droopy eyes, long eyelashes, medium breasts,
-<br><br>
-
-[ 의상 ]<br>
-white military uniform, 2::white half short cape::,  white open collar, 2::simple  collar, no decor on collar, no brooch, no jewelry::, gold buttons, gold waist belt, white suit pants, white combat shoes,
-</p>
-            </section>
-
-            <section class="dn-ch dc-center" data-ch="pair" data-name="페어">
-              <h2 class="dc-h">夜花</h2>
-              <p class="dc-sub">무대 뒤의 주연들</p>
-              <div class="dc-pair">
-                <div><span class="dc-ph"><img src="assets/img/0010.webp"> alt=""></span><div class="dc-pair-n">메스머<small>쿠로세 유우마</small></div></div>
-                <span class="dc-pair-x"><b>♡</b><small>통화 연결됨</small></span>
-                <div><span class="dc-ph"><img src="assets/img/0011.webp" alt=""></span><div class="dc-pair-n">베스퍼<small>서백야</small></div></div>
-                <!-- 3명 페어: 아래 두 줄의 주석 표시(<!-  -  와  -  ->)를 지우면 세 번째 사람이 생겨요
-                <span class="dc-pair-x"><b>♡</b></span>
-                <div><span class="dc-ph"><img src="" alt=""></span><div class="dc-pair-n">이름 C<small>관계나 한마디</small></div></div>
-                -->
-              </div>
-
-<div class="dc-hr"> </div>
-
-              <h2 class="dc-h">OVERDOSE</h2>
-              <p class="dc-sub">침몰하는 부패</p>
-              <div class="dc-pair">
-                <div><span class="dc-ph"><img src="assets/img/0012.webp" alt=""></span><div class="dc-pair-n">루시안 발렌타인<small></small></div></div>
-                <span class="dc-pair-x"><b>♡</b><small>통화 연결됨</small></span>
-                <div><span class="dc-ph"><img src="assets/img/0013.webp" alt=""></span><div class="dc-pair-n">서지율<small></small></div></div>
-
-                <span class="dc-pair-x"><b>♡</b></span>
-                <div><span class="dc-ph"><img src="assets/img/0014.webp"> alt=""></span><div class="dc-pair-n">한태오<small></small></div></div>
-
-              </div>
-<div class="dc-hr"> </div>
-
-<h2 class="dc-h">誘鯉</h2>
-              <p class="dc-sub">미궁 속 손아귀</p>
-              <div class="dc-pair">
-                <div><span class="dc-ph"><img src="assets/img/0015.webp"> alt=""></span><div class="dc-pair-n">엔조<small>Enzo</small></div></div>
-                <span class="dc-pair-x"><b>♡</b><small>삼켜지는 중</small></span>
-                <div><span class="dc-ph"><img src="assets/img/0016.webp"> alt=""></span><div class="dc-pair-n">세레나 데 몬텔루체<small>Serena de Monteluce</small></div></div>
-
-</div>
-
-<div class="dc-hr"> </div>
-
-<h2 class="dc-h">Syzygy</h2>
-              <p class="dc-sub">천체의 찰나</p>
-              <div class="dc-pair">
-                <div><span class="dc-ph"><img src="assets/img/0017.webp" alt=""></span><div class="dc-pair-n">키퍼<small>레비 미하일로비치 라자루스</small></div></div>
-                <span class="dc-pair-x"><b>♡</b><small>숨을 맞추는 중</small></span>
-                <div><span class="dc-ph"><img src="assets/img/0018.webp"> alt=""></span><div class="dc-pair-n">리비드<small>한서린</small></div></div>
-
-</div>
-
-<div class="dc-hr"> </div>
-
-<h2 class="dc-h">Dyad</h2>
-              <p class="dc-sub">뒤얽힌 의지</p>
-              <div class="dc-pair">
-                <div><span class="dc-ph"><img src="assets/img/0019.webp"> alt=""></span><div class="dc-pair-n">피피<small>필리포 제나로 피오레</small></div></div>
-                <span class="dc-pair-x"><b>♡</b><small>분리불안 교육 중</small></span>
-                <div><span class="dc-ph"><img src="assets/img/0020.webp"> alt=""></span><div class="dc-pair-n">세트<small>백시현</small></div></div>
-
-</div>
-
-<div class="dc-hr"> </div>
-
-<h2 class="dc-h">Εγώ</h2>
-              <p class="dc-sub">존재의 동화</p>
-              <div class="dc-pair">
-                <div><span class="dc-ph"><img src="assets/img/0021.webp" alt=""></span><div class="dc-pair-n">톡신<small>자드 갈라노스</small></div></div>
-                <span class="dc-pair-x"><b>♡</b><small>의식 융합 중</small></span>
-                <div><span class="dc-ph"><img src="assets/img/0022.webp"> alt=""></span><div class="dc-pair-n">안티테제<small>키르케 갈라노스</small></div></div>
-
-            </section>
-
-            <section class="dn-ch" data-ch="gallery" data-name="갤러리">
-              <h2 class="dc-h">갤러리</h2>
-              <p class="dc-sub">우리의 기억과 남겨진 모든 이야기들</p>
-              <div class="dc-gal">
-                <figure><span class="dc-ph"><img src="assets/img/0023.webp" alt=""></span><figcaption>DSC_0001</figcaption></figure>
-                <figure><span class="dc-ph"><img src="assets/img/0024.webp" alt=""></span><figcaption>DSC_0002</figcaption></figure>
-                <figure><span class="dc-ph"><img src="assets/img/0025.webp" alt=""></span><figcaption>DSC_0003</figcaption></figure>
-                <figure><span class="dc-ph"><img src="assets/img/0026.webp" alt=""></span><figcaption>DSC_0004</figcaption></figure>
-                <figure><span class="dc-ph"><img src="assets/img/0027.webp" alt=""></span><figcaption>DSC_0005</figcaption></figure>
-                <figure><span class="dc-ph"><img src="assets/img/0028.webp" alt=""></span><figcaption>DSC_0006</figcaption></figure>
-                <figure><span class="dc-ph"><img src="" alt=""></span><figcaption>DSC_0007</figcaption></figure>
-                <figure><span class="dc-ph"><img src="" alt=""></span><figcaption>DSC_0008</figcaption></figure>
-              </div>
-            </section>
-
-            <section class="dn-ch" data-ch="dday" data-name="디데이">
-              <h2 class="dc-h">디데이</h2>
-              <p class="dc-sub">우리가 사랑한 모든 시간이 영원이 되어.</p>
-              <!-- data-date="날짜" · data-mode="since"(지난 날) 또는 "until"(다가오는 날) -->
-              <!-- 카드 사진: <img src=""> 따옴표 안에 사진 주소 -->
-              <ul class="dc-dd">
-                
-<li data-date="2026-09-21" data-mode="since"><img src="assets/img/0029.webp" alt=""><strong>夜花</strong><b></b><span>메스머 X 베스퍼</span></li>
-                
-<li data-date="2026-10-06" data-mode="since"><img src="assets/img/0030.webp" alt=""><strong>OVERDOSE</strong><b></b><span>루시안 X 서지율 X 한태오</span></li>
-                
-<li data-date="2026-10-20" data-mode="since"><img src="assets/img/0031.webp" alt=""><strong>誘鯉</strong><b></b><span>엔조 X 세레나</span></li>
-
-<li data-date="2026-10-21" data-mode="since"><img src="assets/img/0032.webp" alt=""><strong>Syzygy</strong><b></b><span>키퍼 X 리비드</span></li>
-
-<li data-date="2026-10-23" data-mode="since"><img src="assets/img/0033.webp" alt=""><strong>Dyad</strong><b></b><span>피피 X 세트</span></li>
-
-<li data-date="2026-10-26" data-mode="since"><img src="assets/img/0034.webp" alt=""><strong>Εγώ</strong><b></b><span>톡신 X 안티테제</span></li>
-
-              </ul>
-            </section>
-
-            <section class="dn-ch" data-ch="playlist" data-name="플레이리스트">
-              <h2 class="dc-h">플레이리스트</h2>
-              <p class="dc-sub">이 홈에 어울리는 노래들이에요.</p>
-              <div class="dc-now">
-                <span class="dc-ph"><img src="https://poclanos.com/drmvsn/wp-content/uploads/2022/03/Moodswing_cover.jpg" alt=""></span>
-                <div style="flex:1"><b>Moodswing</b><small>ALEPH</small><span class="prog"></span></div>
-              </div>
-              <ol class="dc-list">
-                <li><span>Overdose <small>· なとり</small></span><em>3:13</em></li>
-                <li><span>DEMON'S SHOT <small>· Aiobahn +81</small></span><em>4:21</em></li>
-                <li><span>Absinthe <small>· attwn_park</small></span><em>3:22</em></li>
-                <li><span>Unknown Mother-Goose <small>· wowaka</small></span><em>2:52</em></li>
-              </ol>
-            </section>
-
-            <section class="dn-ch" data-ch="notice" data-name="공지">
-              <h2 class="dc-h">공지</h2>
-              <p class="dc-sub">들어오기 전에 한 번 읽어 주세요.</p>
-              <!-- 공지 하나 = <li> 하나. 맨 위 고정 공지는 class="pin" -->
-              <ul class="dc-nt">
-                <li class="pin"><div><em>고정</em><strong>소개</strong></div><p>성인(20↑) | 여성 | ARCH(@Cookie_B_A) | 종앵계(@Cookie_M_V)</p><time>2026.10.29</time></li>
-                <li><div><strong>성향</strong></div><p>
-
-✦ ARCH - 바이브 cbc ONLY <br> 
-✦ 밥버스 / YYG / THEMIS - OPEN<br>
-✦ ONLY 성향 유입까지 배려 가능하나, 1T1D는 불가합니다. </p><time>2026.10.29</time></li>
-
-                <li><div><strong>NG</strong></div><p>
-✦ 제 CP 리버스 하지 말아주세요···.<br>
-✦ 제 타장르 계정 언급하지 말아주세요.<br>
-✦ 의미 없는 저격/분쟁트·너무 잦은 욕설/우울트<br>
-✦ 계정주 남성/미성년자(제 계정은 유해합니다.)
- </p><time>2026.10.29</time></li>
-
- <li><div><strong>배려리스트</strong></div><p>
-✦ ARCH - 샤드, 휴고<br>
-✦ YYG - 나초<br>
-✦ 서울에 용이 너무 많아 - 백려
- </p><time>2026.10.29</time></li>
-
-              </ul>
-            </section>
-
+            <!-- 채널 내용은 data/*.json 에서 불러와요 (관리자 페이지: /admin) -->
+            <section class="dn-ch" data-ch="onair" data-name="처음 화면"></section>
+            <section class="dn-ch" data-ch="profile" data-name="프로필"></section>
+            <section class="dn-ch dc-center" data-ch="pair" data-name="페어"></section>
+            <section class="dn-ch" data-ch="gallery" data-name="갤러리"></section>
+            <section class="dn-ch" data-ch="dday" data-name="디데이"></section>
+            <section class="dn-ch" data-ch="playlist" data-name="플레이리스트"></section>
+            <section class="dn-ch" data-ch="notice" data-name="공지"></section>
             <section class="dn-ch" data-ch="guestbook" data-name="방명록">
               <h2 class="dc-h">방명록</h2>
-              <p class="dc-sub">다녀간 흔적을 남겨 주세요.</p>
+              <p class="dc-sub" data-sub="guestbook">다녀간 흔적을 남겨 주세요.</p>
               <div id="gb"></div>
             </section>
-
             <section class="dn-ch" data-ch="banner" data-name="배너">
               <h2 class="dc-h">배너</h2>
-              <p class="dc-sub">놀러 갈 수 있는 이웃 홈이에요.</p>
+              <p class="dc-sub" data-sub="banner">놀러 갈 수 있는 이웃 홈이에요.</p>
               <div id="bn"></div>
             </section>
-
-            <section class="dn-ch" data-ch="end" data-name="끝인사">
-              <div class="dc-end">
-                <big>통화가 종료되었습니다</big>
-                <time class="dc-dur">00:00:00</time>
-              </div>
-              <div class="dc-credit">
-                <div><small>🍪 - ARCH</small>@Cookie_B_A</div>
-                <div><small>🍪 - R18</small>@Cookie_A_B</div>
-                <div><small>🍪 - 종앵계</small>@Cookie_M_V</div>
-              </div>
-              <div class="dc-links">
-                <a href="https://violet-7f00ff.github.io" target="_blank" rel="noopener">홈페이지 - 🍪</a>
-                <a href="https://mesmer-vesper.tistory.com/" target="_blank" rel="noopener">Tistory - 夜花</a>
-                <a href="https://overdose-absinthe.tistory.com/" target="_blank" rel="noopener">Tistory - OVERDOSE</a>
-              </div>
-            </section>
-
-<section class="dn-ch" data-ch="secret" data-name="행운의 편지">
-  <div class="dc-end">
-    <big>행운의 편지🍀</big>
-    <p class="dc-sub" style="margin:4px 0 18px">To. 하트 키링을 눌러 본 당신에게</p>
-  </div>
-  <p class="dc-note" style="white-space:pre-line;line-height:2">이 편지는 해 질 녘, 어느 낡은 주파수에서 처음 시작되어 하트 키링을 몰래 눌러 본 사람에게만 전해지고 있습니다.
-
-이 편지를 발견한 당신에게는 앞으로 7일 동안 작은 행운이 찾아옵니다. 듣고 싶던 노래가 우연히 흘러나오고, 기다리던 답장이 생각보다 빨리 도착하고, 문득 올려다본 하늘에는 초승달이 떠 있을 거예요.
-
-원래 행운의 편지는 7명에게 보내야 한다지만, 이 편지는 그런 거 없습니다.
-대신 방명록에 한마디만 남겨 주세요. 그러면 행운이 두 배가 됩니다. (아마도)
-
-잡음 너머에서도, 이 주파수는 언제나 당신 쪽으로 맞춰져 있어요.</p>
-  <p class="dc-p" style="text-align:right;margin-top:14px;color:#ffb6dd">From. 🍪</p>
-  <div class="dc-links"><button type="button" data-go="guestbook">방명록에 한마디 남기러 가기</button></div>
-</section>
+            <section class="dn-ch" data-ch="end" data-name="끝인사"></section>
+            <section class="dn-ch" data-ch="secret" data-name="행운의 편지"></section>
 
           </div>
           <div class="pp-zap"></div>
@@ -1107,7 +746,7 @@ white military uniform, 2::white half short cape::,  white open collar, 2::simpl
 </div>
 
 <script>
-(function(){
+window.initDusk=function(){
   var root=document.querySelector('.dn');
   if(!root) return;
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1262,7 +901,7 @@ white military uniform, 2::white half short cape::,  white open collar, 2::simpl
     else if(e.key==='ArrowRight'){e.preventDefault();step(1);}
     else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
   });
-})();
+};
 </script>
 <template id="gb-tpl"><div class="sm">
   <div class="sm-h">{{who}} {{secret}}<span class="sm-dt">{{date}}</span></div>
@@ -1276,6 +915,7 @@ white military uniform, 2::white half short cape::,  white open collar, 2::simpl
 </a></template>
 <script src="assets/config.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/content.js"></script>
 <script src="assets/bubbles.js"></script>
 </body>
 </html>

@@ -89,6 +89,7 @@
   }
 
   /* ───────── 배너 ───────── */
+  window.drawBanners = function(){
   var bn = document.getElementById('bn');
   if (bn) {
     var BT = tplOf('bn-tpl'), here = location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '');
@@ -117,4 +118,5 @@
       else { a.target = '_blank'; a.rel = 'noopener'; }
     });
   }
+  };
 })();

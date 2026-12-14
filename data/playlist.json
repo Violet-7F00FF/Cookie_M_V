@@ -1,0 +1,30 @@
+{
+  "sub": "이 홈에 어울리는 노래들이에요.",
+  "now": {
+    "cover": "https://poclanos.com/drmvsn/wp-content/uploads/2022/03/Moodswing_cover.jpg",
+    "title": "Moodswing",
+    "artist": "ALEPH"
+  },
+  "tracks": [
+    {
+      "title": "Overdose",
+      "artist": "なとり",
+      "time": "3:13"
+    },
+    {
+      "title": "DEMON'S SHOT",
+      "artist": "Aiobahn +81",
+      "time": "4:21"
+    },
+    {
+      "title": "Absinthe",
+      "artist": "attwn_park",
+      "time": "3:22"
+    },
+    {
+      "title": "Unknown Mother-Goose",
+      "artist": "wowaka",
+      "time": "2:52"
+    }
+  ]
+}

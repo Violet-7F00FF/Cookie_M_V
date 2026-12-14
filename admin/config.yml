@@ -1,0 +1,247 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# 🍪의 주파수 (Cookie_M_V) 관리자 설정
+
+backend:
+  name: github
+  repo: Violet-7F00FF/Cookie_M_V
+  branch: main
+  commit_messages:
+    update: '{{collection}} 고침'
+    uploadMedia: '사진 올림 {{path}}'
+
+site_url: https://violet-7f00ff.github.io/Cookie_M_V/
+display_url: https://violet-7f00ff.github.io/Cookie_M_V/
+
+# 올린 사진이 저장되는 곳 (사이트 주소 기준 상대 경로)
+media_folder: assets/uploads
+public_folder: assets/uploads
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 8000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  - name: site
+    label: 🍪 홈 글·사진
+    icon: radio
+    editor: { preview: false }
+    files:
+      # ---------- 처음 화면 ----------
+      - name: home
+        label: 처음 화면 · 기기 화면
+        file: data/home.json
+        fields:
+          - { name: title, label: 홈 이름, widget: string, hint: '맨 위 제목과 처음 화면 제목' }
+          - { name: hint, label: 제목 옆 안내 문구, widget: string, required: false }
+          - { name: sub, label: 처음 화면 부제, widget: string, required: false }
+          - { name: intro, label: 처음 화면 소개글, widget: text, required: false }
+          - name: subs
+            label: 방명록·배너 채널 부제
+            widget: object
+            fields:
+              - { name: guestbook, label: 방명록 부제, widget: string, required: false }
+              - { name: banner, label: 배너 부제, widget: string, required: false }
+          - name: screens
+            label: 기기 화면 사진
+            widget: object
+            collapsed: true
+            hint: '비워 두면 기본 화면이 보여요'
+            fields:
+              - { name: onair, label: 게임기 (처음 화면), widget: image, required: false }
+              - { name: playlist, label: MP3 (플레이리스트), widget: image, required: false }
+              - { name: pair, label: 안테나 폰 (페어), widget: image, required: false }
+              - { name: gallery, label: 디카 (갤러리), widget: image, required: false }
+              - { name: banner, label: 삐삐 (배너), widget: image, required: false }
+              - { name: end, label: CD 플레이어 (끝인사), widget: image, required: false }
+              - { name: profile, label: 슬라이드 폰 (프로필), widget: image, required: false }
+              - { name: dday, label: PDA (디데이), widget: image, required: false }
+              - { name: guestbook, label: 폴더폰 (방명록), widget: image, required: false }
+              - { name: notice, label: 바 폰 (공지), widget: image, required: false }
+
+      # ---------- 공지 ----------
+      - name: notice
+        label: 공지
+        file: data/notice.json
+        fields:
+          - { name: sub, label: 부제, widget: string, required: false }
+          - name: items
+            label: 공지
+            label_singular: 공지
+            widget: list
+            add_to_top: true
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: 제목, widget: string }
+              - { name: pin, label: 맨 위 고정, widget: boolean, default: false }
+              - { name: date, label: 날짜, widget: datetime, type: date }
+              - { name: body, label: 내용, widget: text, hint: '엔터로 줄바꿈 · **글자** 처럼 감싸면 굵게' }
+
+      # ---------- 프로필 ----------
+      - name: profile
+        label: 프로필
+        file: data/profile.json
+        fields:
+          - name: people
+            label: 캐릭터
+            label_singular: 캐릭터
+            widget: list
+            summary: '{{fields.name}} · {{fields.sub}}'
+            fields:
+              - { name: photo, label: 사진, widget: image, required: false }
+              - { name: name, label: 이름, widget: string }
+              - { name: sub, label: 작은 이름 / 한마디, widget: string, required: false }
+              - name: rows
+                label: 정보 표
+                label_singular: 항목
+                widget: list
+                summary: '{{fields.label}}: {{fields.value}}'
+                fields:
+                  - { name: label, label: 항목, widget: string }
+                  - { name: value, label: 내용, widget: string }
+              - { name: note, label: 아래 상자 글, widget: text, required: false, hint: '엔터로 줄바꿈 · **글자** 처럼 감싸면 굵게' }
+
+      # ---------- 페어 ----------
+      - name: pair
+        label: 페어
+        file: data/pair.json
+        fields:
+          - name: groups
+            label: 페어
+            label_singular: 페어
+            widget: list
+            summary: '{{fields.title}} · {{fields.sub}}'
+            fields:
+              - { name: title, label: 페어 이름, widget: string }
+              - { name: sub, label: 부제, widget: string, required: false }
+              - { name: link, label: 하트 아래 문구, widget: string, required: false, hint: '예: 통화 연결됨 (3명일 땐 안 보여요)' }
+              - name: members
+                label: 사람
+                label_singular: 사람
+                widget: list
+                hint: '2명 또는 3명'
+                summary: '{{fields.name}}'
+                fields:
+                  - { name: photo, label: 사진, widget: image, required: false }
+                  - { name: name, label: 이름, widget: string }
+                  - { name: sub, label: 작은 글씨, widget: string, required: false }
+
+      # ---------- 갤러리 ----------
+      - name: gallery
+        label: 갤러리
+        file: data/gallery.json
+        fields:
+          - { name: sub, label: 부제, widget: string, required: false }
+          - name: items
+            label: 사진
+            label_singular: 사진
+            widget: list
+            summary: '{{fields.caption}}'
+            fields:
+              - { name: image, label: 사진, widget: image }
+              - { name: caption, label: 사진 아래 글씨, widget: string, required: false, hint: '비우면 DSC_0001 처럼 자동' }
+
+      # ---------- 디데이 ----------
+      - name: dday
+        label: 디데이
+        file: data/dday.json
+        fields:
+          - { name: sub, label: 부제, widget: string, required: false }
+          - name: items
+            label: 디데이
+            label_singular: 디데이
+            widget: list
+            hint: '맨 위 카드가 PDA 화면에 떠요'
+            summary: '{{fields.title}} ({{fields.date}})'
+            fields:
+              - { name: title, label: 이름, widget: string }
+              - { name: date, label: 날짜, widget: datetime, type: date }
+              - name: mode
+                label: 세는 방법
+                widget: select
+                default: since
+                options:
+                  - { label: '지난 날 (D+)', value: since }
+                  - { label: '다가오는 날 (D-)', value: until }
+              - { name: image, label: 카드 사진, widget: image, required: false }
+              - { name: sub, label: 아래 글씨, widget: string, required: false }
+
+      # ---------- 플레이리스트 ----------
+      - name: playlist
+        label: 플레이리스트
+        file: data/playlist.json
+        fields:
+          - { name: sub, label: 부제, widget: string, required: false }
+          - name: now
+            label: 지금 듣는 노래 (MP3 화면에도 떠요)
+            widget: object
+            fields:
+              - { name: cover, label: 앨범 사진, widget: image, required: false }
+              - { name: title, label: 노래 제목, widget: string, required: false }
+              - { name: artist, label: 가수, widget: string, required: false }
+          - name: tracks
+            label: 노래 목록
+            label_singular: 노래
+            widget: list
+            summary: '{{fields.title}} · {{fields.artist}}'
+            fields:
+              - { name: title, label: 제목, widget: string }
+              - { name: artist, label: 가수, widget: string, required: false }
+              - { name: time, label: 길이, widget: string, required: false, hint: '예: 3:13' }
+
+      # ---------- 배너 ----------
+      - name: banners
+        label: 이웃 배너
+        file: data/banners.json
+        fields:
+          - name: items
+            label: 배너
+            label_singular: 배너
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: 홈 이름, widget: string, hint: '배너 사진이 없으면 이 글씨가 떠요' }
+              - { name: url, label: 홈 주소, widget: string, required: false, hint: 'https:// 로 시작' }
+              - { name: img, label: 배너 사진, widget: image, required: false, hint: '220×60 크기' }
+              - { name: handle, label: '@이름', widget: string, required: false }
+              - { name: mut, label: 서로 건 배너 (♥), widget: boolean, default: true }
+
+      # ---------- 끝인사 ----------
+      - name: end
+        label: 끝인사
+        file: data/end.json
+        fields:
+          - { name: big, label: 큰 글씨, widget: string }
+          - name: credits
+            label: 계정 카드
+            label_singular: 계정
+            widget: list
+            summary: '{{fields.label}} {{fields.handle}}'
+            fields:
+              - { name: label, label: 위 작은 글씨, widget: string }
+              - { name: handle, label: 계정, widget: string }
+          - name: links
+            label: 링크 버튼
+            label_singular: 링크
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: 버튼 글씨, widget: string }
+              - { name: url, label: 주소, widget: string }
+
+      # ---------- 행운의 편지 ----------
+      - name: letter
+        label: 행운의 편지 (하트 키링)
+        file: data/letter.json
+        fields:
+          - { name: title, label: 제목, widget: string }
+          - { name: to, label: 받는 사람 줄, widget: string, required: false }
+          - { name: body, label: 편지 내용, widget: text, hint: '엔터로 줄바꿈 · **글자** 처럼 감싸면 굵게' }
+          - { name: from, label: 보내는 사람 줄, widget: string, required: false }

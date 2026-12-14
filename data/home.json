@@ -1,0 +1,22 @@
+{
+  "title": "🍪의 주파수",
+  "hint": "기기를 눌러 채널을 맞춰 주세요",
+  "sub": "🍪의 맛있는 쿠키 가게",
+  "intro": "쌓여 있는 기기를 하나씩 켜 보면 저마다 다른 이야기가 나와요. 아래에서 바로 골라도 돼요.",
+  "subs": {
+    "guestbook": "다녀간 흔적을 남겨 주세요.",
+    "banner": "놀러 갈 수 있는 이웃 홈이에요."
+  },
+  "screens": {
+    "onair": "",
+    "playlist": "",
+    "pair": "",
+    "gallery": "",
+    "banner": "",
+    "end": "",
+    "profile": "",
+    "dday": "",
+    "guestbook": "",
+    "notice": ""
+  }
+}

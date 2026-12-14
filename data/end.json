@@ -1,0 +1,31 @@
+{
+  "big": "통화가 종료되었습니다",
+  "credits": [
+    {
+      "label": "🍪 - ARCH",
+      "handle": "@Cookie_B_A"
+    },
+    {
+      "label": "🍪 - R18",
+      "handle": "@Cookie_A_B"
+    },
+    {
+      "label": "🍪 - 종앵계",
+      "handle": "@Cookie_M_V"
+    }
+  ],
+  "links": [
+    {
+      "label": "홈페이지 - 🍪",
+      "url": "https://violet-7f00ff.github.io"
+    },
+    {
+      "label": "Tistory - 夜花",
+      "url": "https://mesmer-vesper.tistory.com/"
+    },
+    {
+      "label": "Tistory - OVERDOSE",
+      "url": "https://overdose-absinthe.tistory.com/"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "people": [
+    {
+      "photo": "assets/img/0003.webp",
+      "name": "베스퍼",
+      "sub": "서백야",
+      "rows": [
+        {
+          "label": "페어",
+          "value": "밥버스 / 메스머"
+        },
+        {
+          "label": "나이",
+          "value": "24세"
+        },
+        {
+          "label": "키",
+          "value": "178cm"
+        },
+        {
+          "label": "좋아하는 것",
+          "value": "고요, 그림자, 밤하늘"
+        },
+        {
+          "label": "싫어하는 것",
+          "value": "간섭, 숨기는 것"
+        }
+      ],
+      "note": "[ 외형 ]\n1 boy, pale skin, pale gray lips, expressionless, slender, gray beige hair, low-braided long ponytail, hair over left eye, long sidelocks, dark green blue eyes, droopy eyes, pearl purple eyeshadow, mole under right eye, red tassel piercing,\n\n[ 의상 ]\nblack coat on shoulders, dark green blue lining, black dress shirt, black pants, black formal shoes,"
+    },
+    {
+      "photo": "assets/img/0004.webp",
+      "name": "로제",
+      "sub": "설단아",
+      "rows": [
+        {
+          "label": "페어",
+          "value": "밥버스 / 여명1팀"
+        },
+        {
+          "label": "나이",
+          "value": "23세"
+        },
+        {
+          "label": "키",
+          "value": "168cm"
+        },
+        {
+          "label": "좋아하는 것",
+          "value": "가샤도쿠로, 술, 화투"
+        },
+        {
+          "label": "싫어하는 것",
+          "value": "금주, 숙취"
+        }
+      ],
+      "note": "[ 외형 ]\ngirl, smile, drunk, pastel pink hair, gradient white color hair, wavy hair, long hair, messy hair, bangs, single hair intake, ahoge, black eyes, tareme, large breasts,\n\n[ 의상 ]\noversized black coat, white dress shirt, deep blue necktie, black pleated skirt, pantyhose, black flat shoes,"
+    },
+    {
+      "photo": "assets/img/0005.webp",
+      "name": "서지율",
+      "sub": "운송 브로커",
+      "rows": [
+        {
+          "label": "페어",
+          "value": "밥버스 / 체리밤"
+        },
+        {
+          "label": "나이",
+          "value": "28세"
+        },
+        {
+          "label": "키",
+          "value": "182cm"
+        },
+        {
+          "label": "좋아하는 것",
+          "value": "담배, 스트릿 패션"
+        },
+        {
+          "label": "싫어하는 것",
+          "value": "통제, 구속, 무시"
+        }
+      ],
+      "note": "[ 외형 ]\nboy, bishounen, grin, gray silver hair, coral_inner_hair, wolf cut, asymmetrical bangs, gold eyes, tsurime, hairpin, ear piercing, ring stacking,\n\n[ 의상 ]\nchain necklace, bomber jacket, black lining, black turtleneck, jeans, sneakers,"
+    },
+    {
+      "photo": "assets/img/0006.webp",
+      "name": "세레나 데 몬텔루체",
+      "sub": "Little one",
+      "rows": [
+        {
+          "label": "페어",
+          "value": "YYG / 엔조"
+        },
+        {
+          "label": "나이",
+          "value": "24세"
+        },
+        {
+          "label": "키",
+          "value": "165cm"
+        },
+        {
+          "label": "좋아하는 것",
+          "value": "엔조"
+        },
+        {
+          "label": "싫어하는 것",
+          "value": "엔조가 자신의 곁에 없는 것"
+        }
+      ],
+      "note": "[ 외형 ]\ngirl, pale skin, sliver royal-blue hair, 2::jellyfish cut::, full bangs, sliver eyes, tareme, aegyo-sal, 1.3::plump lips::, large breasts,\n\n[ 의상 ]\nwhite blouse, blue ribbon bow, long pleated blue skirt, white knee highs, blue loafers,"
+    },
+    {
+      "photo": "assets/img/0007.webp",
+      "name": "리비드",
+      "sub": "한서린",
+      "rows": [
+        {
+          "label": "페어",
+          "value": "THEMIS / 레비 라자루스(키퍼)"
+        },
+        {
+          "label": "나이",
+          "value": "23세"
+        },
+        {
+          "label": "키",
+          "value": "173cm"
+        },
+        {
+          "label": "좋아하는 것",
+          "value": "그림, 담배"
+        },
+        {
+          "label": "싫어하는 것",
+          "value": "무능한 것"
+        }
+      ],
+      "note": "[ 외형 ]\ngirl, plump lips, pale skin, expressionless, khaki yellow hair, layered cut, medium hair, long full bangs, green eyes, tsurime, large breasts,\n\n[ 의상 ]\nkhaki green dress shirt, untucked shirt, belt, gray waist pants, shoes,"
+    },
+    {
+      "photo": "assets/img/0008.webp",
+      "name": "세트",
+      "sub": "백시현",
+      "rows": [
+        {
+          "label": "페어",
+          "value": "THEMIS / 필리포 피오레(피피)"
+        },
+        {
+          "label": "나이",
+          "value": "22세"
+        },
+        {
+          "label": "키",
+          "value": "170cm"
+        },
+        {
+          "label": "좋아하는 것",
+          "value": "사냥, 놀이"
+        },
+        {
+          "label": "싫어하는 것",
+          "value": "시시한 것, 멍청한 것"
+        }
+      ],
+      "note": "[ 외형 ]\ngirl, grin, light royal-blue hair, pink_inner_hair, long hair, straight hair, messy hair, high ponytail, crossed bangs, long sidelocks, blue eyes, pink slit pupils, tsurime,\n\n[ 의상 ]\nblack military uniform, 2::black half short cape::,  black open collar, 2::simple  collar, no decor on collar, no brooch, no jewelry::, sliver buttons, sliver waist belt, black suit pants, combat shoes,"
+    },
+    {
+      "photo": "assets/img/0009.webp",
+      "name": "안티테제",
+      "sub": "키르케 갈라노스",
+      "rows": [
+        {
+          "label": "페어",
+          "value": "THEMIS / 자드 갈라노스(톡신)"
+        },
+        {
+          "label": "나이",
+          "value": "36세"
+        },
+        {
+          "label": "키",
+          "value": "175cm"
+        },
+        {
+          "label": "좋아하는 것",
+          "value": "자드"
+        },
+        {
+          "label": "싫어하는 것",
+          "value": "자드가 싫어하는 모든 것"
+        }
+      ],
+      "note": "[ 외형 ]\ngirl, pale skin, seductive smile, dark sliver gray hair, long hair, hair between eyes, gold eyes, gentle eyes, droopy eyes, long eyelashes, medium breasts,\n\n[ 의상 ]\nwhite military uniform, 2::white half short cape::,  white open collar, 2::simple  collar, no decor on collar, no brooch, no jewelry::, gold buttons, gold waist belt, white suit pants, white combat shoes,"
+    }
+  ]
+}
