@@ -19,7 +19,7 @@
   if (gb) {
     var ready = !!(H.supabaseUrl && H.supabaseKey);
     var base = ready ? H.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/' : '';
-    var hdr = ready ? { apikey: H.supabaseKey, Authorization: 'Bearer ' + H.supabaseKey } : {};
+    var hdr = !ready ? {} : /^sb_/.test(H.supabaseKey) ? { apikey: H.supabaseKey } : { apikey: H.supabaseKey, Authorization: 'Bearer ' + H.supabaseKey };
     var TPL = tplOf('gb-tpl'), PAGE = 20, offset = 0;
 
     gb.innerHTML =
