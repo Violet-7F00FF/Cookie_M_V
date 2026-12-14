@@ -56,9 +56,9 @@
 /* ── 기기 공통 ── */
 .dv{position:absolute;display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;
   opacity:0;transform:translateY(10px);
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .6s ease,margin-top .3s cubic-bezier(.2,.8,.2,1)}
 .dv.is-on{opacity:1;transform:rotate(var(--tilt,0deg))}
-.dv.is-on:hover,.dv:focus-visible{transform:translateY(-4px) rotate(var(--tilt,0deg));z-index:40}
+.dv.is-on:hover,.dv:focus-visible{margin-top:-4px;z-index:40}
 .dv:focus-visible{outline:2px dashed var(--hi);outline-offset:5px;border-radius:14px}
 .dv > span{display:block}
 .dv-body{position:absolute;inset:0;border:2px solid transparent;border-radius:var(--rad,18px);
