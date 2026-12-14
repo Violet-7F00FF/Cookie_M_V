@@ -265,7 +265,7 @@
 .ob-line{position:absolute;left:0;top:0;width:760px;height:910px;pointer-events:none;z-index:49}
 
 /* ── 가운데 큰 기기 ── */
-.pp{position:absolute;inset:0;z-index:100;opacity:0;transition:opacity .3s ease}
+.pp{position:fixed;inset:0;z-index:400;opacity:0;transition:opacity .3s ease}
 .pp[hidden]{display:none}
 .pp.is-open{opacity:1}
 .pp-dim{position:absolute;inset:0;cursor:pointer;background:rgba(14,14,44,.76)}
@@ -1181,8 +1181,9 @@ white military uniform, 2::white half short cape::,  white open collar, 2::simpl
 
   var wrap=$('.dn-wrap'), stage=$('.dn-stage'), lastK='';
   function fit(){
-    var w=root.clientWidth, vh=viewH(), k=w+'x'+vh; if(k===lastK) return; lastK=k;
-    var s=Math.min(w/SW,(vh-40)/SH,1.25);
+    var page=document.documentElement.clientWidth, narrow=page<=700, vh=viewH(), k=page+'x'+vh; if(k===lastK) return; lastK=k;
+    var w=narrow?page:page-32, s=Math.min(w/SW,(vh-44)/SH,1.35);
+    root.style.maxWidth=narrow?'':Math.round(SW*s+Math.max(120,SW*s*.3))+'px';
     wrap.style.width=Math.round(SW*s)+'px'; wrap.style.height=Math.round(SH*s)+'px';
     stage.style.zoom=s;
     if(!pp.hidden) size();
@@ -1203,7 +1204,7 @@ white military uniform, 2::white half short cape::,  white open collar, 2::simpl
   ck(); setInterval(ck,1000);
 
   function size(){
-    var rw=root.clientWidth, rh=root.clientHeight, narrow=rw<=620;
+    var rw=document.documentElement.clientWidth, rh=window.innerHeight, narrow=rw<=620;
     set.classList.toggle('is-narrow',narrow);
     var ratio=narrow?4/3:16/10, availW=Math.min(rw*0.92,900), availH=rh-50, sw, sh, fw;
     if(narrow){
