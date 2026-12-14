@@ -1,5 +1,6 @@
 /* ── 페이지 바탕 ── */
-html,body{margin:0;min-height:100%;background:#15163d}
+html{background:#15163d}
+body{margin:0;min-height:100%;background:transparent}
 .bgfx{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:-1;pointer-events:none}
 html,body,.dn,.dn *{cursor:url(cursor.png) 4 4,auto}
 .dn button,.dn a,.dn .dv,.dn .dv *{cursor:url(cursor.png) 4 4,pointer}
@@ -24,3 +25,10 @@ html,body,.dn,.dn *{cursor:url(cursor.png) 4 4,auto}
 .mybn button{align-self:flex-end;padding:7px 14px 6px;border:1.5px solid #2d3080;border-radius:99px;background:linear-gradient(#ffd0ea,#ff9fd0);color:#2d3080;
   font:700 11px/1 'Galmuri11',sans-serif;box-shadow:0 3px 0 #2d3080}
 .bn-empty{padding:18px 0;text-align:center;font:12px 'Galmuri11',sans-serif;color:#a7a2e6}
+
+/* ── 러브인포처럼 가운데 상자로 ── */
+.dn{max-width:1110px;margin:clamp(16px,7.5vh,96px) auto;border-radius:18px}
+@media (max-width:700px){.dn{margin:0;border-radius:0}}
+
+/* ── 가볍게: 기기마다 한 번 그려 두고 재사용 ── */
+.dv{will-change:transform}

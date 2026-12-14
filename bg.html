@@ -17,10 +17,10 @@
   var COLS=['#ffffff','#e8e4ff','#ffd6ec','#cdeeff'];
 
   function size(){
-    dpr=Math.min(window.devicePixelRatio||1,2);
+    dpr=1;
     W=cv.clientWidth; H=cv.clientHeight;
     cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(W*H/5200);
+    var n=Math.round(W*H/7000);
     stars=[]; for(var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.35,
       sp:Math.random()*1.6+.5,ph:Math.random()*6.3,c:COLS[Math.random()*COLS.length|0]});
     var m=Math.max(6,Math.round(W*H/90000));
@@ -34,7 +34,10 @@
     cx.quadraticCurveTo(x-s*.12,y+s*.12,x-s,y); cx.quadraticCurveTo(x-s*.12,y-s*.12,x,y-s);
     cx.fill(); cx.restore();
   }
+  var last=0;
   function frame(now){
+    if(!reduce) requestAnimationFrame(frame);
+    if(document.hidden||now-last<50) return; last=now;
     var t=(now-t0)/1000;
     cx.clearRect(0,0,W,H);
     for(var i=0;i<stars.length;i++){var s=stars[i], a=.35+.65*(.5+.5*Math.sin(t*s.sp+s.ph));
@@ -43,14 +46,13 @@
       sparkle(k.x,k.y,k.s*(.6+.4*v),v*.95,k.c);}
     cx.globalAlpha=1;
     // 별똥별
-    if(!shoot && Math.random()<.004){var sx=Math.random()*W*.7+W*.2; shoot={x:sx,y:Math.random()*H*.35,vx:-(5+Math.random()*3),vy:2.2+Math.random()*1.4,life:0};}
-    if(shoot){shoot.life++; shoot.x+=shoot.vx; shoot.y+=shoot.vy;
+    if(!shoot && Math.random()<.012){var sx=Math.random()*W*.7+W*.2; shoot={x:sx,y:Math.random()*H*.35,vx:-(5+Math.random()*3),vy:2.2+Math.random()*1.4,life:0};}
+    if(shoot){shoot.life++; shoot.x+=shoot.vx*3; shoot.y+=shoot.vy*3;
       var g=cx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*14,shoot.y-shoot.vy*14);
       g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(1,'rgba(255,196,226,0)');
       cx.strokeStyle=g; cx.lineWidth=2; cx.lineCap='round';
       cx.beginPath(); cx.moveTo(shoot.x,shoot.y); cx.lineTo(shoot.x-shoot.vx*14,shoot.y-shoot.vy*14); cx.stroke();
-      if(shoot.life>70||shoot.x<-50||shoot.y>H+50) shoot=null;}
-    if(!reduce) requestAnimationFrame(frame);
+      if(shoot.life>24||shoot.x<-50||shoot.y>H+50) shoot=null;}
   }
   size(); window.addEventListener('resize',size);
   requestAnimationFrame(frame);

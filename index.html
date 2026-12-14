@@ -37,9 +37,9 @@
     radial-gradient(ellipse 60% 40% at 50% 100%,rgba(242,170,214,.22),transparent 70%),
     radial-gradient(ellipse 55% 45% at 50% 42%,rgba(120,110,230,.22),transparent 70%),
     linear-gradient(180deg,#131438 0%,#1a1b4a 50%,#272259 100%)}
-.dn::after{content:"";position:absolute;inset:0;z-index:300;pointer-events:none;background-image:var(--grain);background-size:180px;opacity:.055;mix-blend-mode:overlay}
+.dn::after{content:"";position:absolute;inset:0;z-index:300;pointer-events:none;background-image:var(--grain);background-size:180px;opacity:.035}
 .dn-frame{position:absolute;inset:12px;z-index:150;pointer-events:none;border:1.5px solid rgba(220,214,255,.55);border-radius:16px}
-.dn-sky{position:absolute;inset:0;pointer-events:none}
+.dn-sky{position:absolute;inset:0;pointer-events:none;contain:strict;will-change:transform}
 .dn-sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e8e4ff;opacity:.7;transition:opacity 1.4s}
 .dn-sky i.dim{opacity:.15}
 .dn-defs{position:absolute;width:0;height:0}
@@ -268,7 +268,7 @@
 .pp{position:absolute;inset:0;z-index:100;opacity:0;transition:opacity .3s ease}
 .pp[hidden]{display:none}
 .pp.is-open{opacity:1}
-.pp-dim{position:absolute;inset:0;cursor:pointer;background:rgba(14,14,44,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pp-dim{position:absolute;inset:0;cursor:pointer;background:rgba(14,14,44,.76)}
 .pp-set{position:absolute;left:0;right:0;margin:0 auto;display:flex;align-items:center;gap:18px;padding:22px 20px}
 .pp-shell{position:absolute;inset:0;border:2.5px solid var(--line);border-radius:48px;filter:url(#dnL1) drop-shadow(0 0 18px rgba(150,140,255,.35));
   background:repeating-linear-gradient(118deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),linear-gradient(172deg,#a3a8f4,#7d83dc);
@@ -1171,13 +1171,13 @@ white military uniform, 2::white half short cape::,  white open collar, 2::simpl
   /* 별 */
   var sky=$('.dn-sky'), stars=[];
   for(var s=0;s<40;s++){var st=document.createElement('i');st.style.left=(Math.random()*100)+'%';st.style.top=(Math.random()*100)+'%';sky.appendChild(st);stars.push(st);}
-  if(!reduce) setInterval(function(){stars[Math.random()*stars.length|0].classList.toggle('dim');},300);
+  if(!reduce) setInterval(function(){if(!document.hidden) stars[Math.random()*stars.length|0].classList.toggle('dim');},700);
 
   /* 화면 높이 (러브인포에서 100vh = 실제 화면 높이) */
   var probe=document.createElement('div');
   probe.style.cssText='position:absolute;left:0;top:0;width:1px;height:100vh;visibility:hidden;pointer-events:none';
   root.appendChild(probe);
-  function viewH(){return Math.max(440,Math.min(window.innerHeight||800,1600));}
+  function viewH(){var m=parseFloat(getComputedStyle(root).marginTop)||0;return Math.max(440,Math.min((window.innerHeight||800)-2*m,1600));}
 
   var wrap=$('.dn-wrap'), stage=$('.dn-stage'), lastK='';
   function fit(){
