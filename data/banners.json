@@ -1,31 +1,10 @@
 {
   "items": [
     {
-      "title": "hugo",
-      "url": "",
-      "img": "",
-      "handle": "hugo",
-      "mut": true
-    },
-    {
-      "title": "nacho",
-      "url": "",
-      "img": "",
-      "handle": "nacho",
-      "mut": true
-    },
-    {
-      "title": "feather",
-      "url": "",
-      "img": "",
-      "handle": "feather",
-      "mut": true
-    },
-    {
-      "title": "syndrome27",
-      "url": "",
-      "img": "",
-      "handle": "syndrome27",
+      "title": "Love Error Code",
+      "url": "https://hyeseong.love/",
+      "img": "/assets/uploads/pasted-image-1798804280346.webp",
+      "handle": "Momo Not Found",
       "mut": true
     }
   ]
