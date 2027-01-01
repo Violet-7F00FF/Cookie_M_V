@@ -21,7 +21,7 @@
      · 기기 화면 사진: 각 기기 안 <img src=""> 에 사진 주소 (비우면 기본 화면)
      · 글·사진 고치기: 사이트주소/admin 관리자 페이지에서 (data/*.json 에 저장돼요)
      · 방명록 설정은 config.js 에서
-     · 오른쪽 아래 하트 키링은 숨은 채널이에요
+     · 오른쪽 아래 하트 키링(user)을 누르면 관리자 페이지가 새 창으로 열려요
 ═══════════════════════════════════════════════ -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -624,8 +624,8 @@
       </button>
 
       <!-- 하트 키링 · 숨은 채널 -->
-      <button type="button" class="dv" data-ch="secret" aria-label="하트 키링" style="left:572px;top:582px;width:148px;height:290px">
-        <span class="dv-lab"><b>?</b></span>
+      <button type="button" class="dv" data-ch="admin" data-href="admin/" aria-label="관리자 페이지" style="left:572px;top:582px;width:148px;height:290px">
+        <span class="dv-lab"><b>user</b></span>
         <svg class="kr" viewBox="0 0 148 290" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
           <defs>
             <linearGradient id="kbM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaff"/><stop offset=".4" stop-color="#cfccf5"/><stop offset=".7" stop-color="#9592d6"/><stop offset="1" stop-color="#e6e3ff"/></linearGradient>
@@ -890,7 +890,7 @@ window.initDusk=function(){
 
   root.addEventListener('click',function(e){
     var t=e.target.closest('[data-act],[data-go],.dv'); if(!t||!root.contains(t)) return;
-    if(t.classList.contains('dv')){open(t.dataset.ch,t);return;}
+    if(t.classList.contains('dv')){if(t.dataset.href){window.open(t.dataset.href,'_blank','noopener');return;}open(t.dataset.ch,t);return;}
     if(t.dataset.go){ if(pp.hidden) open(t.dataset.go); else zap(t.dataset.go); return; }
     var a=t.dataset.act;
     if(a==='close') close(); else if(a==='next') step(1); else if(a==='prev') step(-1);
