@@ -100,7 +100,7 @@
       '<div class="dc-links"><button type="button" data-go="guestbook">방명록에 한마디 남기러 가기</button></div>');
 
     /* 배너 */
-    var B = list((D.banners || {}).items);
+    var B = list((D.banners || {}).items).map(function(x){ var o = {}; for (var k in x) o[k] = x[k]; o.img = url(x.img); o.url = url(x.url); return o; });
     if (window.HOME) window.HOME.banners = B;
     if (window.drawBanners) window.drawBanners();
     txt('.dv[data-ch="banner"] .ui-t', '★ 수신 ' + B.length + '건');
